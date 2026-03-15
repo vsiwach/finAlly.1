@@ -30,12 +30,13 @@ Decimal phases appear between their surrounding integers in numeric order.
   2. All stored financial data is encrypted at rest (AES-256-GCM) and all connections use TLS 1.3
   3. CFPB data sources (Ask CFPB, complaint database, HMDA, credit card agreements, well-being survey, nonbank registry) are queryable by downstream features
   4. All pages render with a clean, professional, mobile-responsive design with clear visual hierarchy and proper financial data formatting
-**Plans**: TBD
+**Plans**: 4 plans
 
 Plans:
-- [ ] 01-01: TBD
-- [ ] 01-02: TBD
-- [ ] 01-03: TBD
+- [x] 01-01-PLAN.md -- Auth, DB, encryption, MFA, security headers scaffold
+- [ ] 01-02-PLAN.md -- CFPB data pipeline (6 sources, pgvector RAG, cron refresh)
+- [ ] 01-03-PLAN.md -- Design system, landing page, login page, dashboard shell
+- [ ] 01-04-PLAN.md -- Gap closure: wire encrypt/decrypt into MFA TOTP secret handling
 
 ### Phase 2: Financial Checkup
 **Goal**: Users receive immediate value through a personalized financial well-being assessment and AI-powered financial Q&A -- all before connecting a bank account
@@ -124,7 +125,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation | 1/3 | In Progress|  |
+| 1. Foundation | 1/4 | In Progress|  |
 | 2. Financial Checkup | 0/3 | Not started | - |
 | 3. Connected Accounts | 0/3 | Not started | - |
 | 4. Intelligence | 0/3 | Not started | - |
