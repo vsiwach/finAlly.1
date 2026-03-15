@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 01-03 design system and pages
-last_updated: "2026-03-15T21:30:00Z"
-last_activity: 2026-03-15 -- Completed 01-03 design system, landing page, dashboard shell
+stopped_at: Completed 02-01 scoring and schema
+last_updated: "2026-03-15T20:00:19Z"
+last_activity: 2026-03-15 -- Completed 02-01 scoring library, checkup schema, benchmark retrieval
 progress:
   total_phases: 6
-  completed_phases: 0
-  total_plans: 4
-  completed_plans: 4
-  percent: 20
+  completed_phases: 1
+  total_plans: 7
+  completed_plans: 5
+  percent: 25
 ---
 
 # Project State
@@ -21,32 +21,33 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-15)
 
 **Core value:** Every American consumer gets a 24/7 financial advocate that knows their actual financial situation and fights for them
-**Current focus:** Phase 1: Foundation
+**Current focus:** Phase 2: Financial Checkup
 
 ## Current Position
 
-Phase: 1 of 6 (Foundation)
-Plan: 4 of 4 in current phase (all complete)
+Phase: 2 of 6 (Financial Checkup)
+Plan: 1 of 3 in current phase
 Status: Executing
-Last activity: 2026-03-15 -- Completed 01-03 design system, landing page, dashboard shell
+Last activity: 2026-03-15 -- Completed 02-01 scoring library, checkup schema, benchmark retrieval
 
-Progress: [████████░░] 80%
+Progress: [█████░░░░░] 25%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 4
+- Total plans completed: 5
 - Average duration: 6min
-- Total execution time: 0.43 hours
+- Total execution time: 0.48 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 01-foundation | 4 | 26min | 6min |
+| 02-financial-checkup | 1 | 3min | 3min |
 
 **Recent Trend:**
-- Last 5 plans: 01-01 (5min), 01-04 (1min), 01-02 (8min), 01-03 (12min)
+- Last 5 plans: 01-04 (1min), 01-02 (8min), 01-03 (12min), 02-01 (3min)
 - Trend: Stable
 
 *Updated after each plan completion*
@@ -73,6 +74,9 @@ Recent decisions affecting current work:
 - 01-03: Empowering life-workflow messaging instead of adversarial complaint-focused framing (user feedback at checkpoint)
 - 01-03: 4 feature cards (Checkup, Loan Guidance, Lower APR, Refinance) instead of 3 adversarial ones
 - 01-03: Google + Apple OAuth only on login page (no email/password form)
+- 02-01: IRT lookup table rows 22-40 completed using plan-provided values (CFPB scorecard approximation)
+- 02-01: checkupResults.source field defaults to 'assessment' for future Plaid-linked scoring (SCORE-04)
+- 02-01: chatMessages.content stored as JSONB for AI SDK v6 UIMessage parts format
 
 ### Pending Todos
 
@@ -80,13 +84,13 @@ None yet.
 
 ### Blockers/Concerns
 
-- CFPB Financial Well-Being Scale IRT scoring tables need to be downloaded and verified (affects Phase 2)
+- CFPB Financial Well-Being Scale IRT scoring tables: rows 0-21 verified, rows 22-40 approximated (may need refinement)
 - Plaid Development environment API keys needed before Phase 3
 - Regulatory review of advocacy-vs-advice line needed before AI agent goes to production
 - REQUIREMENTS.md lists 47 v1 requirements but actual count is 56 -- file count corrected in traceability update
 
 ## Session Continuity
 
-Last session: 2026-03-15T21:30:00Z
-Stopped at: Completed 01-03 design system and pages
-Resume file: .planning/phases/01-foundation/01-03-SUMMARY.md
+Last session: 2026-03-15T20:00:19Z
+Stopped at: Completed 02-01 scoring and schema
+Resume file: .planning/phases/02-financial-checkup/02-01-SUMMARY.md

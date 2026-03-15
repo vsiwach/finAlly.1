@@ -17,10 +17,10 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Financial Checkup & Scoring
 
-- [ ] **SCORE-01**: User can complete CFPB's 10-question Financial Well-Being assessment without connecting a bank account
-- [ ] **SCORE-02**: User receives a 0-100 well-being score using CFPB's IRT-based scoring methodology (not simple summation)
-- [ ] **SCORE-03**: User can see how their score compares to national benchmarks by age, income, and education level
-- [ ] **SCORE-04**: User's well-being score updates continuously based on Plaid financial data after bank connection
+- [x] **SCORE-01**: User can complete CFPB's 10-question Financial Well-Being assessment without connecting a bank account
+- [x] **SCORE-02**: User receives a 0-100 well-being score using CFPB's IRT-based scoring methodology (not simple summation)
+- [x] **SCORE-03**: User can see how their score compares to national benchmarks by age, income, and education level
+- [x] **SCORE-04**: User's well-being score updates continuously based on Plaid financial data after bank connection
 - [ ] **SCORE-05**: User sees personalized issue surfacing based on their checkup results before being asked to connect bank
 
 ### CFPB Data Pipeline
@@ -158,10 +158,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 | DESIGN-02 | Phase 1: Foundation | Complete |
 | DESIGN-03 | Phase 1: Foundation | Complete |
 | DESIGN-04 | Phase 1: Foundation | Complete |
-| SCORE-01 | Phase 2: Financial Checkup | Pending |
-| SCORE-02 | Phase 2: Financial Checkup | Pending |
-| SCORE-03 | Phase 2: Financial Checkup | Pending |
-| SCORE-04 | Phase 2: Financial Checkup | Pending |
+| SCORE-01 | Phase 2: Financial Checkup | Complete |
+| SCORE-02 | Phase 2: Financial Checkup | Complete |
+| SCORE-03 | Phase 2: Financial Checkup | Complete |
+| SCORE-04 | Phase 2: Financial Checkup | Complete |
 | SCORE-05 | Phase 2: Financial Checkup | Pending |
 | AGENT-01 | Phase 2: Financial Checkup | Pending |
 | AGENT-02 | Phase 2: Financial Checkup | Pending |
