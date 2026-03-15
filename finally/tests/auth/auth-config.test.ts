@@ -1,4 +1,25 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
+
+// Mock next-auth since it tries to import next/server which isn't available in vitest
+vi.mock("next-auth", () => {
+  return {
+    default: (config: Record<string, unknown>) => ({
+      handlers: { GET: () => {}, POST: () => {} },
+      auth: () => {},
+      signIn: () => {},
+      signOut: () => {},
+      _config: config,
+    }),
+  };
+});
+
+vi.mock("@auth/drizzle-adapter", () => ({
+  DrizzleAdapter: () => ({}),
+}));
+
+vi.mock("@/shared/db", () => ({
+  db: {},
+}));
 
 describe("Auth Configuration", () => {
   it("exports handlers, auth, signIn, signOut", async () => {
