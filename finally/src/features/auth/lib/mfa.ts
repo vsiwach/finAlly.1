@@ -1,5 +1,6 @@
 import { TOTP, Secret } from "otpauth";
 import QRCode from "qrcode";
+import { encrypt, decrypt } from "@/shared/lib/encryption";
 
 const ISSUER = "FinAlly";
 const ALGORITHM = "SHA1";
@@ -8,7 +9,8 @@ const PERIOD = 30;
 
 /**
  * Generate a new MFA TOTP secret for a user.
- * Returns the raw secret (base32) and the otpauth:// URI for QR code generation.
+ * Returns the encrypted secret (for DB storage) and the otpauth:// URI (for QR code display).
+ * The URI contains the plaintext secret -- it is shown to the user once and never stored.
  */
 export function generateMfaSecret(email: string): {
   secret: string;
@@ -26,22 +28,25 @@ export function generateMfaSecret(email: string): {
   });
 
   return {
-    secret: secret.base32,
+    secret: encrypt(secret.base32),
     uri: totp.toString(),
   };
 }
 
 /**
- * Verify a 6-digit TOTP code against a secret.
+ * Verify a 6-digit TOTP code against an encrypted secret.
+ * Decrypts the secret first, then validates the TOTP code.
  * Allows 1-step window tolerance (30 seconds before/after).
  */
 export function verifyMfaCode(secret: string, code: string): boolean {
+  const decryptedSecret = decrypt(secret);
+
   const totp = new TOTP({
     issuer: ISSUER,
     algorithm: ALGORITHM,
     digits: DIGITS,
     period: PERIOD,
-    secret: secret,
+    secret: Secret.fromBase32(decryptedSecret),
   });
 
   // validate returns the time step difference or null if invalid
