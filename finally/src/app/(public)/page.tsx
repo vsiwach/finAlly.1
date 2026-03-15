@@ -1,9 +1,11 @@
 import Link from "next/link";
 import {
   HeartPulse,
-  Landmark,
-  TrendingDown,
-  RefreshCw,
+  Home,
+  GraduationCap,
+  PiggyBank,
+  Receipt,
+  CreditCard,
   ArrowRight,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -18,22 +20,34 @@ const features = [
       "Assess your financial well-being with the CFPB-validated scale. Get personalized insights and a clear path forward.",
   },
   {
-    icon: Landmark,
-    title: "Loan Guidance",
+    icon: Home,
+    title: "Buying a Home",
     description:
-      "Understand your options before you borrow. We surface real lender data so you can find the right loan with confidence.",
+      "Navigate mortgages, compare lenders, and understand closing costs — so you can buy with confidence.",
   },
   {
-    icon: TrendingDown,
-    title: "Lower Your APR",
+    icon: GraduationCap,
+    title: "Paying for College",
     description:
-      "See how your rate compares to others like you and get a step-by-step plan to negotiate a better deal.",
+      "Compare student loan options, understand repayment plans, and find the smartest way to fund education.",
   },
   {
-    icon: RefreshCw,
-    title: "Refinance Navigator",
+    icon: PiggyBank,
+    title: "Planning for Retirement",
     description:
-      "Find out when refinancing makes sense, how much you could save, and which lenders are treating borrowers best.",
+      "See where you stand, understand your options, and build a plan to retire on your terms.",
+  },
+  {
+    icon: Receipt,
+    title: "Filing Your Taxes",
+    description:
+      "Get clarity on tax-related financial decisions and avoid common pitfalls that cost you money.",
+  },
+  {
+    icon: CreditCard,
+    title: "Managing Debt",
+    description:
+      "Understand your credit, compare balance transfer options, and build a step-by-step plan to get debt-free.",
   },
 ];
 
@@ -52,8 +66,9 @@ export default function LandingPage() {
               </span>
             </h1>
             <p className="mt-6 text-lg leading-8 text-muted-foreground sm:text-xl">
-              Get a loan, lower your APR, refinance smarter -- powered by real
-              CFPB data so you can make every financial move with confidence.
+              Buying a home, paying for college, planning for retirement —
+              whatever life throws at you, make every financial move with
+              confidence using real CFPB data.
             </p>
             <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
               <Button
@@ -96,11 +111,10 @@ export default function LandingPage() {
             Your Money, Your Moves
           </h2>
           <p className="mt-4 text-lg text-muted-foreground">
-            Four tools that help you make smarter financial decisions at every
-            stage of life.
+            Real tools for real life moments — powered by CFPB public data.
           </p>
         </div>
-        <div className="mt-16 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-16 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {features.map((feature) => (
             <Card
               key={feature.title}
