@@ -13,7 +13,7 @@ FinAlly delivers a consumer finance advocacy agent in six phases. We start with 
 Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Foundation** - Auth, encryption, CFPB data pipeline, design system
-- [ ] **Phase 2: Financial Checkup** - Well-being assessment, scoring, AI agent with CFPB knowledge
+- [x] **Phase 2: Financial Checkup** - Well-being assessment, scoring, AI agent with CFPB knowledge (completed 2026-03-15)
 - [ ] **Phase 3: Connected Accounts** - Plaid integration, account dashboard, transaction history
 - [ ] **Phase 4: Intelligence** - Misbehavior detection engine, company report cards
 - [ ] **Phase 5: Advocacy** - Complaint drafting and filing guidance, advocacy-first recommendations
@@ -126,7 +126,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation | 4/4 | Complete | 2026-03-15 |
-| 2. Financial Checkup | 0/3 | Not started | - |
+| 2. Financial Checkup | 3/3 | Complete   | 2026-03-15 |
 | 3. Connected Accounts | 0/3 | Not started | - |
 | 4. Intelligence | 0/3 | Not started | - |
 | 5. Advocacy | 0/3 | Not started | - |

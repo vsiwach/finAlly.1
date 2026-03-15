@@ -44,10 +44,10 @@ Progress: [██████████] 100%
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 01-foundation | 4 | 26min | 6min |
-| 02-financial-checkup | 2 | 8min | 4min |
+| 02-financial-checkup | 3 | 13min | 4min |
 
 **Recent Trend:**
-- Last 5 plans: 01-02 (8min), 01-03 (12min), 01-04 (1min), 02-01 (3min), 02-02 (5min)
+- Last 5 plans: 01-03 (12min), 01-04 (1min), 02-01 (3min), 02-02 (5min), 02-03 (5min)
 - Trend: Stable
 
 *Updated after each plan completion*
@@ -79,6 +79,9 @@ Recent decisions affecting current work:
 - 02-01: chatMessages.content stored as JSONB for AI SDK v6 UIMessage parts format
 - 02-02: Used (checkup-flow) route group for assessment page to isolate from AppShell nav
 - 02-02: sessionStorage for passing assessment results to results page (no URL params for sensitive data)
+- 02-03: AI SDK v6 tool parts use type: tool-${toolName} not tool-invocation -- cast to generic shape for rendering
+- 02-03: In-memory message count store for anonymous users combined with cookie-based session tracking
+- 02-03: FREE_MESSAGE_LIMIT = 5 (upper end of 3-5 range) for better UX before signup gate
 
 ### Pending Todos
 
@@ -93,6 +96,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-15T20:09:44.759Z
-Stopped at: Completed 02-02-PLAN.md
-Resume file: None
+Last session: 2026-03-15T20:08:36Z
+Stopped at: Completed 02-03 chat agent
+Resume file: .planning/phases/02-financial-checkup/02-03-SUMMARY.md

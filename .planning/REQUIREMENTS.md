@@ -34,11 +34,11 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### AI Agent
 
-- [ ] **AGENT-01**: User can ask financial questions in natural language and receive answers grounded in CFPB data
-- [ ] **AGENT-02**: AI responses include citations to specific CFPB sources (Ask CFPB articles, regulations, complaint data)
-- [ ] **AGENT-03**: AI agent uses tool calling to access Plaid data, CFPB knowledge, detection results, and workflow state
-- [ ] **AGENT-04**: AI agent never provides directive financial advice ("you should") — frames all output as advocacy and information
-- [ ] **AGENT-05**: AI agent personalizes responses using user's connected financial data when available
+- [x] **AGENT-01**: User can ask financial questions in natural language and receive answers grounded in CFPB data
+- [x] **AGENT-02**: AI responses include citations to specific CFPB sources (Ask CFPB articles, regulations, complaint data)
+- [x] **AGENT-03**: AI agent uses tool calling to access Plaid data, CFPB knowledge, detection results, and workflow state
+- [x] **AGENT-04**: AI agent never provides directive financial advice ("you should") — frames all output as advocacy and information
+- [x] **AGENT-05**: AI agent personalizes responses using user's connected financial data when available
 
 ### Plaid Financial Data
 
@@ -163,11 +163,11 @@ Which phases cover which requirements. Updated during roadmap creation.
 | SCORE-03 | Phase 2: Financial Checkup | Complete |
 | SCORE-04 | Phase 2: Financial Checkup | Complete |
 | SCORE-05 | Phase 2: Financial Checkup | Complete |
-| AGENT-01 | Phase 2: Financial Checkup | Pending |
-| AGENT-02 | Phase 2: Financial Checkup | Pending |
-| AGENT-03 | Phase 2: Financial Checkup | Pending |
-| AGENT-04 | Phase 2: Financial Checkup | Pending |
-| AGENT-05 | Phase 2: Financial Checkup | Pending |
+| AGENT-01 | Phase 2: Financial Checkup | Complete |
+| AGENT-02 | Phase 2: Financial Checkup | Complete |
+| AGENT-03 | Phase 2: Financial Checkup | Complete |
+| AGENT-04 | Phase 2: Financial Checkup | Complete |
+| AGENT-05 | Phase 2: Financial Checkup | Complete |
 | PLAID-01 | Phase 3: Connected Accounts | Pending |
 | PLAID-02 | Phase 3: Connected Accounts | Pending |
 | PLAID-03 | Phase 3: Connected Accounts | Pending |
