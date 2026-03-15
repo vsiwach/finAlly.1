@@ -125,7 +125,7 @@ Requirements for initial release. Each maps to roadmap phases.
 
 | Feature | Reason |
 |---------|--------|
-| Financial advice / investment recommendations | Regulatory liability — FinAlly is advocacy, not advisory. Crossing this line invites SEC/FINRA scrutiny |
+| Financial advice / investment recommendations | Regulatory liability -- FinAlly is advocacy, not advisory. Crossing this line invites SEC/FINRA scrutiny |
 | Money movement / payment initiation | Requires money transmitter licenses. Read-only Plaid access only |
 | Credit score monitoring | Credit Karma owns this space. Focus on well-being score instead |
 | Budgeting tools / envelope system | YNAB, Monarch own budgeting. Surface spending as context for advocacy only |
@@ -143,13 +143,68 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| (populated during roadmap creation) | | |
+| AUTH-01 | Phase 1: Foundation | Pending |
+| AUTH-02 | Phase 1: Foundation | Pending |
+| AUTH-03 | Phase 1: Foundation | Pending |
+| AUTH-04 | Phase 1: Foundation | Pending |
+| AUTH-05 | Phase 1: Foundation | Pending |
+| DATA-01 | Phase 1: Foundation | Pending |
+| DATA-02 | Phase 1: Foundation | Pending |
+| DATA-03 | Phase 1: Foundation | Pending |
+| DATA-04 | Phase 1: Foundation | Pending |
+| DATA-05 | Phase 1: Foundation | Pending |
+| DATA-06 | Phase 1: Foundation | Pending |
+| DESIGN-01 | Phase 1: Foundation | Pending |
+| DESIGN-02 | Phase 1: Foundation | Pending |
+| DESIGN-03 | Phase 1: Foundation | Pending |
+| DESIGN-04 | Phase 1: Foundation | Pending |
+| SCORE-01 | Phase 2: Financial Checkup | Pending |
+| SCORE-02 | Phase 2: Financial Checkup | Pending |
+| SCORE-03 | Phase 2: Financial Checkup | Pending |
+| SCORE-04 | Phase 2: Financial Checkup | Pending |
+| SCORE-05 | Phase 2: Financial Checkup | Pending |
+| AGENT-01 | Phase 2: Financial Checkup | Pending |
+| AGENT-02 | Phase 2: Financial Checkup | Pending |
+| AGENT-03 | Phase 2: Financial Checkup | Pending |
+| AGENT-04 | Phase 2: Financial Checkup | Pending |
+| AGENT-05 | Phase 2: Financial Checkup | Pending |
+| PLAID-01 | Phase 3: Connected Accounts | Pending |
+| PLAID-02 | Phase 3: Connected Accounts | Pending |
+| PLAID-03 | Phase 3: Connected Accounts | Pending |
+| PLAID-04 | Phase 3: Connected Accounts | Pending |
+| PLAID-05 | Phase 3: Connected Accounts | Pending |
+| PLAID-06 | Phase 3: Connected Accounts | Pending |
+| DETECT-01 | Phase 4: Intelligence | Pending |
+| DETECT-02 | Phase 4: Intelligence | Pending |
+| DETECT-03 | Phase 4: Intelligence | Pending |
+| DETECT-04 | Phase 4: Intelligence | Pending |
+| DETECT-05 | Phase 4: Intelligence | Pending |
+| DETECT-06 | Phase 4: Intelligence | Pending |
+| COMPANY-01 | Phase 4: Intelligence | Pending |
+| COMPANY-02 | Phase 4: Intelligence | Pending |
+| COMPANY-03 | Phase 4: Intelligence | Pending |
+| COMPANY-04 | Phase 4: Intelligence | Pending |
+| COMPLAINT-01 | Phase 5: Advocacy | Pending |
+| COMPLAINT-02 | Phase 5: Advocacy | Pending |
+| COMPLAINT-03 | Phase 5: Advocacy | Pending |
+| COMPLAINT-04 | Phase 5: Advocacy | Pending |
+| COMPLAINT-05 | Phase 5: Advocacy | Pending |
+| COMPLAINT-06 | Phase 5: Advocacy | Pending |
+| RECS-01 | Phase 5: Advocacy | Pending |
+| RECS-02 | Phase 5: Advocacy | Pending |
+| RECS-03 | Phase 5: Advocacy | Pending |
+| RECS-04 | Phase 5: Advocacy | Pending |
+| WORKFLOW-01 | Phase 6: Guided Workflows | Pending |
+| WORKFLOW-02 | Phase 6: Guided Workflows | Pending |
+| WORKFLOW-03 | Phase 6: Guided Workflows | Pending |
+| WORKFLOW-04 | Phase 6: Guided Workflows | Pending |
+| WORKFLOW-05 | Phase 6: Guided Workflows | Pending |
 
 **Coverage:**
-- v1 requirements: 47 total
-- Mapped to phases: 0
-- Unmapped: 47 (pending roadmap)
+- v1 requirements: 56 total
+- Mapped to phases: 56
+- Unmapped: 0
 
 ---
 *Requirements defined: 2026-03-15*
-*Last updated: 2026-03-15 after initial definition*
+*Last updated: 2026-03-15 after roadmap creation*
