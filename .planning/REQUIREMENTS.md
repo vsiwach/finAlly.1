@@ -25,12 +25,12 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### CFPB Data Pipeline
 
-- [ ] **DATA-01**: System ingests and indexes Ask CFPB Q&A articles for RAG retrieval
-- [ ] **DATA-02**: System queries CFPB Consumer Complaint Database via live API (14M+ complaints)
-- [ ] **DATA-03**: System ingests HMDA mortgage disclosure data for mortgage-related workflows
-- [ ] **DATA-04**: System ingests credit card agreement terms and conditions for product comparisons
-- [ ] **DATA-05**: System ingests CFPB Financial Well-Being Survey data for national benchmark calculations
-- [ ] **DATA-06**: System ingests nonbank registry data for misbehavior context
+- [x] **DATA-01**: System ingests and indexes Ask CFPB Q&A articles for RAG retrieval
+- [x] **DATA-02**: System queries CFPB Consumer Complaint Database via live API (14M+ complaints)
+- [x] **DATA-03**: System ingests HMDA mortgage disclosure data for mortgage-related workflows
+- [x] **DATA-04**: System ingests credit card agreement terms and conditions for product comparisons
+- [x] **DATA-05**: System ingests CFPB Financial Well-Being Survey data for national benchmark calculations
+- [x] **DATA-06**: System ingests nonbank registry data for misbehavior context
 
 ### AI Agent
 
@@ -148,12 +148,12 @@ Which phases cover which requirements. Updated during roadmap creation.
 | AUTH-03 | Phase 1: Foundation | Complete |
 | AUTH-04 | Phase 1: Foundation | Complete |
 | AUTH-05 | Phase 1: Foundation | Complete |
-| DATA-01 | Phase 1: Foundation | Pending |
-| DATA-02 | Phase 1: Foundation | Pending |
-| DATA-03 | Phase 1: Foundation | Pending |
-| DATA-04 | Phase 1: Foundation | Pending |
-| DATA-05 | Phase 1: Foundation | Pending |
-| DATA-06 | Phase 1: Foundation | Pending |
+| DATA-01 | Phase 1: Foundation | Complete |
+| DATA-02 | Phase 1: Foundation | Complete |
+| DATA-03 | Phase 1: Foundation | Complete |
+| DATA-04 | Phase 1: Foundation | Complete |
+| DATA-05 | Phase 1: Foundation | Complete |
+| DATA-06 | Phase 1: Foundation | Complete |
 | DESIGN-01 | Phase 1: Foundation | Pending |
 | DESIGN-02 | Phase 1: Foundation | Pending |
 | DESIGN-03 | Phase 1: Foundation | Pending |
