@@ -1,8 +1,9 @@
 import Link from "next/link";
 import {
   HeartPulse,
-  SearchCheck,
-  MessageSquareWarning,
+  Landmark,
+  TrendingDown,
+  RefreshCw,
   ArrowRight,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -14,19 +15,25 @@ const features = [
     icon: HeartPulse,
     title: "Financial Checkup",
     description:
-      "Assess your financial well-being with the CFPB-validated scale. Get personalized insights and actionable steps.",
+      "Assess your financial well-being with the CFPB-validated scale. Get personalized insights and a clear path forward.",
   },
   {
-    icon: SearchCheck,
-    title: "Misbehavior Detection",
+    icon: Landmark,
+    title: "Loan Guidance",
     description:
-      "We analyze complaint patterns to spot if your bank is treating you unfairly compared to industry norms.",
+      "Understand your options before you borrow. We surface real lender data so you can find the right loan with confidence.",
   },
   {
-    icon: MessageSquareWarning,
-    title: "Complaint Advocacy",
+    icon: TrendingDown,
+    title: "Lower Your APR",
     description:
-      "When something is wrong, we help you file effective complaints with the right regulatory language.",
+      "See how your rate compares to others like you and get a step-by-step plan to negotiate a better deal.",
+  },
+  {
+    icon: RefreshCw,
+    title: "Refinance Navigator",
+    description:
+      "Find out when refinancing makes sense, how much you could save, and which lenders are treating borrowers best.",
   },
 ];
 
@@ -39,14 +46,14 @@ export default function LandingPage() {
         <div className="relative mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-32 lg:px-8 lg:py-40">
           <div className="mx-auto max-w-2xl text-center">
             <h1 className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
-              Your 24/7{" "}
+              Take Control of{" "}
               <span className="text-brand-600 dark:text-brand-400">
-                Financial Advocate
+                Your Financial Future
               </span>
             </h1>
             <p className="mt-6 text-lg leading-8 text-muted-foreground sm:text-xl">
-              Understand your financial health, detect bank misbehavior, and
-              fight for fair treatment -- all powered by CFPB public data.
+              Get a loan, lower your APR, refinance smarter -- powered by real
+              CFPB data so you can make every financial move with confidence.
             </p>
             <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
               <Button
@@ -86,13 +93,14 @@ export default function LandingPage() {
       <section className="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-            What FinAlly Does for You
+            Your Money, Your Moves
           </h2>
           <p className="mt-4 text-lg text-muted-foreground">
-            Three tools working together to protect your financial interests.
+            Four tools that help you make smarter financial decisions at every
+            stage of life.
           </p>
         </div>
-        <div className="mt-16 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-16 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {features.map((feature) => (
             <Card
               key={feature.title}
