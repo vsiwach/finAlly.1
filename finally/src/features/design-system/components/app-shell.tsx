@@ -55,8 +55,8 @@ export function AppShell({ children, user, showSignIn = false }: AppShellProps) 
           <div className="flex items-center gap-2">
             <ThemeToggle />
             {showSignIn && !user && (
-              <Button asChild size="sm">
-                <Link href="/login">Sign in</Link>
+              <Button size="sm" render={<Link href="/login" />}>
+                Sign in
               </Button>
             )}
             {user && (
@@ -67,11 +67,11 @@ export function AppShell({ children, user, showSignIn = false }: AppShellProps) 
 
             {/* Mobile hamburger */}
             <Sheet open={open} onOpenChange={setOpen}>
-              <SheetTrigger asChild>
-                <Button variant="ghost" size="icon" className="h-9 w-9 md:hidden">
-                  <Menu className="h-5 w-5" />
-                  <span className="sr-only">Open menu</span>
-                </Button>
+              <SheetTrigger
+                render={<Button variant="ghost" size="icon" className="h-9 w-9 md:hidden" />}
+              >
+                <Menu className="h-5 w-5" />
+                <span className="sr-only">Open menu</span>
               </SheetTrigger>
               <SheetContent side="right" className="w-72">
                 <SheetTitle className="sr-only">Navigation menu</SheetTitle>
@@ -88,10 +88,8 @@ export function AppShell({ children, user, showSignIn = false }: AppShellProps) 
                   ))}
                   <Separator />
                   {showSignIn && !user && (
-                    <Button asChild>
-                      <Link href="/login" onClick={() => setOpen(false)}>
-                        Sign in
-                      </Link>
+                    <Button render={<Link href="/login" onClick={() => setOpen(false)} />}>
+                      Sign in
                     </Button>
                   )}
                 </div>
