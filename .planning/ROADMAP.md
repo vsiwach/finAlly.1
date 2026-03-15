@@ -47,12 +47,12 @@ Plans:
   2. User sees personalized issue surfacing based on checkup results before being asked to connect a bank account
   3. User can ask financial questions in natural language and receive CFPB-grounded, cited answers that never cross the advocacy-to-advice line
   4. AI agent uses tool calling to access CFPB knowledge base and personalizes responses when financial data is available
-**Plans**: TBD
+**Plans**: 3 plans
 
 Plans:
-- [ ] 02-01: TBD
-- [ ] 02-02: TBD
-- [ ] 02-03: TBD
+- [ ] 02-01-PLAN.md -- DB schema, CFPB well-being questions, IRT scoring library, benchmark retrieval
+- [ ] 02-02-PLAN.md -- Typeform-style assessment UI, results page with score gauge, insights, and chat prompt
+- [ ] 02-03-PLAN.md -- AI chat agent with CFPB tool calling, advocacy guardrails, source cards, message gating
 
 ### Phase 3: Connected Accounts
 **Goal**: Users can securely connect bank accounts via Plaid and see a unified view of their financial accounts and transactions
