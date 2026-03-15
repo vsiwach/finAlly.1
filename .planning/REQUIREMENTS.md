@@ -9,11 +9,11 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Authentication & Security
 
-- [ ] **AUTH-01**: User can sign up and log in via Google or Apple OAuth
-- [ ] **AUTH-02**: User can enable multi-factor authentication on their account
-- [ ] **AUTH-03**: All financial data is encrypted at rest using AES-256-GCM
-- [ ] **AUTH-04**: All data transmitted over TLS 1.3
-- [ ] **AUTH-05**: Plaid access tokens are encrypted with application-level encryption, never logged or sent to client
+- [x] **AUTH-01**: User can sign up and log in via Google or Apple OAuth
+- [x] **AUTH-02**: User can enable multi-factor authentication on their account
+- [x] **AUTH-03**: All financial data is encrypted at rest using AES-256-GCM
+- [x] **AUTH-04**: All data transmitted over TLS 1.3
+- [x] **AUTH-05**: Plaid access tokens are encrypted with application-level encryption, never logged or sent to client
 
 ### Financial Checkup & Scoring
 
@@ -143,11 +143,11 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| AUTH-01 | Phase 1: Foundation | Pending |
-| AUTH-02 | Phase 1: Foundation | Pending |
-| AUTH-03 | Phase 1: Foundation | Pending |
-| AUTH-04 | Phase 1: Foundation | Pending |
-| AUTH-05 | Phase 1: Foundation | Pending |
+| AUTH-01 | Phase 1: Foundation | Complete |
+| AUTH-02 | Phase 1: Foundation | Complete |
+| AUTH-03 | Phase 1: Foundation | Complete |
+| AUTH-04 | Phase 1: Foundation | Complete |
+| AUTH-05 | Phase 1: Foundation | Complete |
 | DATA-01 | Phase 1: Foundation | Pending |
 | DATA-02 | Phase 1: Foundation | Pending |
 | DATA-03 | Phase 1: Foundation | Pending |
