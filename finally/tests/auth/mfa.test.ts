@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeAll } from "vitest";
-import { TOTP } from "otpauth";
+import { TOTP, Secret } from "otpauth";
 
 // Set encryption key for MFA tests
 beforeAll(() => {
@@ -8,45 +8,80 @@ beforeAll(() => {
 });
 
 describe("MFA TOTP", () => {
-  it("generateMfaSecret returns secret and otpauth URI", async () => {
+  it("generateMfaSecret returns encrypted secret (not plaintext base32) and otpauth URI", async () => {
     const { generateMfaSecret } = await import("@/features/auth/lib/mfa");
     const result = generateMfaSecret("test@example.com");
+
     expect(result.secret).toBeDefined();
     expect(typeof result.secret).toBe("string");
     expect(result.secret.length).toBeGreaterThan(0);
+
+    // Secret should be encrypted (iv:authTag:ciphertext format), NOT raw base32
+    expect(result.secret).toContain(":");
+    const parts = result.secret.split(":");
+    expect(parts.length).toBe(3); // iv:authTag:ciphertext
+
+    // URI should still be valid otpauth:// with plaintext secret for QR display
     expect(result.uri).toMatch(/^otpauth:\/\/totp\//);
     expect(result.uri).toContain("FinAlly");
     expect(result.uri).toContain("test%40example.com");
   });
 
-  it("verifyMfaCode returns true for valid code", async () => {
+  it("encrypted secret can be decrypted and used for TOTP verification", async () => {
+    const { generateMfaSecret } = await import("@/features/auth/lib/mfa");
+    const { decrypt } = await import("@/shared/lib/encryption");
+
+    const { secret: encryptedSecret, uri } = generateMfaSecret("roundtrip@example.com");
+
+    // Decrypt the secret -- should yield valid base32
+    const decryptedSecret = decrypt(encryptedSecret);
+    expect(decryptedSecret).toBeDefined();
+    expect(decryptedSecret.length).toBeGreaterThan(0);
+
+    // The decrypted secret should match the secret embedded in the URI
+    const uriSecret = new URL(uri).searchParams.get("secret");
+    expect(decryptedSecret).toBe(uriSecret);
+
+    // Should be usable as a TOTP secret
+    const totp = new TOTP({
+      issuer: "FinAlly",
+      algorithm: "SHA1",
+      digits: 6,
+      period: 30,
+      secret: Secret.fromBase32(decryptedSecret),
+    });
+    const code = totp.generate();
+    expect(code).toMatch(/^\d{6}$/);
+  });
+
+  it("verifyMfaCode returns true for valid code with encrypted secret", async () => {
     const { generateMfaSecret, verifyMfaCode } = await import(
       "@/features/auth/lib/mfa"
     );
-    const { secret } = generateMfaSecret("verify@example.com");
+    const { secret: encryptedSecret, uri } = generateMfaSecret("verify@example.com");
 
-    // Generate a valid code using the same library
-    const totp = new TOTP({ secret: TOTP.prototype.secret, issuer: "FinAlly" });
-    // We need to use the actual secret to generate a code
-    const totpInstance = new TOTP({
+    // Extract plaintext secret from URI to generate a valid code
+    const uriSecret = new URL(uri).searchParams.get("secret")!;
+    const totp = new TOTP({
       issuer: "FinAlly",
       label: "verify@example.com",
       algorithm: "SHA1",
       digits: 6,
       period: 30,
-      secret: secret,
+      secret: Secret.fromBase32(uriSecret),
     });
-    const validCode = totpInstance.generate();
+    const validCode = totp.generate();
 
-    expect(verifyMfaCode(secret, validCode)).toBe(true);
+    // verifyMfaCode should accept encrypted secret and decrypt internally
+    expect(verifyMfaCode(encryptedSecret, validCode)).toBe(true);
   });
 
   it("verifyMfaCode returns false for invalid code", async () => {
     const { generateMfaSecret, verifyMfaCode } = await import(
       "@/features/auth/lib/mfa"
     );
-    const { secret } = generateMfaSecret("invalid@example.com");
+    const { secret: encryptedSecret } = generateMfaSecret("invalid@example.com");
     // Use a clearly invalid code
-    expect(verifyMfaCode(secret, "999999")).toBe(false);
+    expect(verifyMfaCode(encryptedSecret, "999999")).toBe(false);
   });
 });
