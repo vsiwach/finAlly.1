@@ -8,9 +8,9 @@ vi.mock("ai", () => ({
 }));
 
 vi.mock("@ai-sdk/openai", () => ({
-  openai: vi.fn().mockReturnValue({
-    embedding: vi.fn().mockReturnValue("mock-model"),
-  }),
+  openai: {
+    embedding: vi.fn().mockReturnValue("mock-embedding-model"),
+  },
 }));
 
 // Mock db for searchSimilar
