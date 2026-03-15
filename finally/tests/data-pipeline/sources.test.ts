@@ -26,11 +26,7 @@ vi.mock("@/features/data-pipeline/lib/embeddings", () => ({
 }));
 
 // ---- HMDA ----
-import {
-  fetchHmdaAggregations,
-  ingestHmdaData,
-} from "@/features/data-pipeline/sources/hmda";
-
+// HMDA source is mocked at module level for cron tests, so we test it directly here
 describe("HMDA Data", () => {
   beforeEach(() => {
     mockFetch.mockReset();
@@ -59,6 +55,11 @@ describe("HMDA Data", () => {
       json: () => Promise.resolve(mockResponse),
     });
 
+    // Import directly since the module-level mock is for cron tests
+    const { fetchHmdaAggregations } = await vi.importActual<
+      typeof import("@/features/data-pipeline/sources/hmda")
+    >("@/features/data-pipeline/sources/hmda");
+
     const result = await fetchHmdaAggregations({ year: 2023, state: "CA" });
 
     expect(result.aggregations).toHaveLength(2);
@@ -71,6 +72,10 @@ describe("HMDA Data", () => {
   it("throws on API error", async () => {
     mockFetch.mockResolvedValueOnce({ ok: false, status: 500 });
 
+    const { fetchHmdaAggregations } = await vi.importActual<
+      typeof import("@/features/data-pipeline/sources/hmda")
+    >("@/features/data-pipeline/sources/hmda");
+
     await expect(
       fetchHmdaAggregations({ year: 2023, state: "CA" })
     ).rejects.toThrow();
@@ -78,17 +83,27 @@ describe("HMDA Data", () => {
 });
 
 // ---- Well-Being Survey ----
-import { ingestWellBeingSurvey } from "@/features/data-pipeline/sources/well-being";
-import { db } from "@/shared/db";
-
+// The well-being source is mocked at module level for cron tests.
+// We test it by importing the actual module.
 describe("Well-Being Survey", () => {
   beforeEach(() => {
-    vi.clearAllMocks();
     mockFetch.mockReset();
   });
 
   it("stores benchmark records keyed by ageGroup, incomeLevel, educationLevel", async () => {
-    const insertMock = db.insert as ReturnType<typeof vi.fn>;
+    const valuesMock = vi.fn().mockReturnValue({
+      onConflictDoNothing: vi.fn().mockResolvedValue(undefined),
+    });
+    const insertMock = vi.fn().mockReturnValue({ values: valuesMock });
+    vi.doMock("@/shared/db", () => ({
+      db: {
+        insert: insertMock,
+      },
+    }));
+
+    const { ingestWellBeingSurvey } = await vi.importActual<
+      typeof import("@/features/data-pipeline/sources/well-being")
+    >("@/features/data-pipeline/sources/well-being");
 
     await ingestWellBeingSurvey();
 
@@ -97,11 +112,19 @@ describe("Well-Being Survey", () => {
   });
 
   it("data includes scoreMean, scoreMedian, sampleSize fields", async () => {
-    const insertMock = db.insert as ReturnType<typeof vi.fn>;
     const valuesMock = vi.fn().mockReturnValue({
       onConflictDoNothing: vi.fn().mockResolvedValue(undefined),
     });
-    insertMock.mockReturnValue({ values: valuesMock });
+    const insertMock = vi.fn().mockReturnValue({ values: valuesMock });
+    vi.doMock("@/shared/db", () => ({
+      db: {
+        insert: insertMock,
+      },
+    }));
+
+    const { ingestWellBeingSurvey } = await vi.importActual<
+      typeof import("@/features/data-pipeline/sources/well-being")
+    >("@/features/data-pipeline/sources/well-being");
 
     await ingestWellBeingSurvey();
 
