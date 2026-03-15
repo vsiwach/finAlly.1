@@ -21,7 +21,7 @@ Requirements for initial release. Each maps to roadmap phases.
 - [x] **SCORE-02**: User receives a 0-100 well-being score using CFPB's IRT-based scoring methodology (not simple summation)
 - [x] **SCORE-03**: User can see how their score compares to national benchmarks by age, income, and education level
 - [x] **SCORE-04**: User's well-being score updates continuously based on Plaid financial data after bank connection
-- [ ] **SCORE-05**: User sees personalized issue surfacing based on their checkup results before being asked to connect bank
+- [x] **SCORE-05**: User sees personalized issue surfacing based on their checkup results before being asked to connect bank
 
 ### CFPB Data Pipeline
 
@@ -162,7 +162,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | SCORE-02 | Phase 2: Financial Checkup | Complete |
 | SCORE-03 | Phase 2: Financial Checkup | Complete |
 | SCORE-04 | Phase 2: Financial Checkup | Complete |
-| SCORE-05 | Phase 2: Financial Checkup | Pending |
+| SCORE-05 | Phase 2: Financial Checkup | Complete |
 | AGENT-01 | Phase 2: Financial Checkup | Pending |
 | AGENT-02 | Phase 2: Financial Checkup | Pending |
 | AGENT-03 | Phase 2: Financial Checkup | Pending |
