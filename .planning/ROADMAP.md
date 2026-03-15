@@ -12,7 +12,7 @@ FinAlly delivers a consumer finance advocacy agent in six phases. We start with 
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Foundation** - Auth, encryption, CFPB data pipeline, design system
+- [x] **Phase 1: Foundation** - Auth, encryption, CFPB data pipeline, design system
 - [ ] **Phase 2: Financial Checkup** - Well-being assessment, scoring, AI agent with CFPB knowledge
 - [ ] **Phase 3: Connected Accounts** - Plaid integration, account dashboard, transaction history
 - [ ] **Phase 4: Intelligence** - Misbehavior detection engine, company report cards
@@ -34,9 +34,9 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 Plans:
 - [x] 01-01-PLAN.md -- Auth, DB, encryption, MFA, security headers scaffold
-- [ ] 01-02-PLAN.md -- CFPB data pipeline (6 sources, pgvector RAG, cron refresh)
-- [ ] 01-03-PLAN.md -- Design system, landing page, login page, dashboard shell
-- [ ] 01-04-PLAN.md -- Gap closure: wire encrypt/decrypt into MFA TOTP secret handling
+- [x] 01-02-PLAN.md -- CFPB data pipeline (6 sources, pgvector RAG, cron refresh)
+- [x] 01-03-PLAN.md -- Design system, landing page, login page, dashboard shell
+- [x] 01-04-PLAN.md -- Gap closure: wire encrypt/decrypt into MFA TOTP secret handling
 
 ### Phase 2: Financial Checkup
 **Goal**: Users receive immediate value through a personalized financial well-being assessment and AI-powered financial Q&A -- all before connecting a bank account
@@ -125,7 +125,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation | 1/4 | In Progress|  |
+| 1. Foundation | 4/4 | Complete | 2026-03-15 |
 | 2. Financial Checkup | 0/3 | Not started | - |
 | 3. Connected Accounts | 0/3 | Not started | - |
 | 4. Intelligence | 0/3 | Not started | - |

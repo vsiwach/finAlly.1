@@ -91,10 +91,10 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Design & Trust
 
-- [ ] **DESIGN-01**: All interfaces follow clean, professional design language that prioritizes clarity and trust
-- [ ] **DESIGN-02**: Dashboard layouts are uncluttered with clear visual hierarchy and trust signals
-- [ ] **DESIGN-03**: Mobile-responsive design works seamlessly on phones and tablets
-- [ ] **DESIGN-04**: All financial data displays use clear formatting (currency, percentages, dates) with no ambiguity
+- [x] **DESIGN-01**: All interfaces follow clean, professional design language that prioritizes clarity and trust
+- [x] **DESIGN-02**: Dashboard layouts are uncluttered with clear visual hierarchy and trust signals
+- [x] **DESIGN-03**: Mobile-responsive design works seamlessly on phones and tablets
+- [x] **DESIGN-04**: All financial data displays use clear formatting (currency, percentages, dates) with no ambiguity
 
 ## v2 Requirements
 
@@ -154,10 +154,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 | DATA-04 | Phase 1: Foundation | Complete |
 | DATA-05 | Phase 1: Foundation | Complete |
 | DATA-06 | Phase 1: Foundation | Complete |
-| DESIGN-01 | Phase 1: Foundation | Pending |
-| DESIGN-02 | Phase 1: Foundation | Pending |
-| DESIGN-03 | Phase 1: Foundation | Pending |
-| DESIGN-04 | Phase 1: Foundation | Pending |
+| DESIGN-01 | Phase 1: Foundation | Complete |
+| DESIGN-02 | Phase 1: Foundation | Complete |
+| DESIGN-03 | Phase 1: Foundation | Complete |
+| DESIGN-04 | Phase 1: Foundation | Complete |
 | SCORE-01 | Phase 2: Financial Checkup | Pending |
 | SCORE-02 | Phase 2: Financial Checkup | Pending |
 | SCORE-03 | Phase 2: Financial Checkup | Pending |
