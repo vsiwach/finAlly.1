@@ -11,6 +11,7 @@ vi.mock("@/shared/db", () => ({
 import {
   computeIndustryAverages,
   computeCompanyComparison,
+  _resetCache,
   type IndustryAverages,
 } from "@/features/company-intel/lib/industry-averages";
 import { db } from "@/shared/db";
@@ -25,6 +26,7 @@ const mockCompanyRows = [
 describe("computeIndustryAverages", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    _resetCache();
   });
 
   it("computes averages across all company stats rows", async () => {
