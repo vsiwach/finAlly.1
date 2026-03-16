@@ -1,5 +1,6 @@
 import { auth } from "@/features/auth/lib/auth";
 import { HeartPulse, Landmark, Bell } from "lucide-react";
+import { IssueBanner } from "@/features/detection/components/IssueBanner";
 import {
   Card,
   CardContent,
@@ -24,6 +25,11 @@ export default async function DashboardPage() {
         <p className="mt-1 text-muted-foreground">
           Here is your financial advocacy dashboard.
         </p>
+      </div>
+
+      {/* Issue alerts banner */}
+      <div className="col-span-full">
+        <IssueBanner />
       </div>
 
       {/* Financial Checkup card */}

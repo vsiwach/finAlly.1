@@ -6,6 +6,7 @@ import {
   real,
   jsonb,
   index,
+  uniqueIndex,
 } from "drizzle-orm/pg-core";
 import crypto from "crypto";
 
@@ -34,7 +35,7 @@ export const companyStats = pgTable(
     responseBreakdown: jsonb("response_breakdown"),
     lastUpdated: timestamp("last_updated").defaultNow(),
   },
-  (table) => [index("company_name_idx").on(table.companyName)]
+  (table) => [uniqueIndex("company_name_idx").on(table.companyName)]
 );
 
 export const hmdaData = pgTable("hmda_data", {
