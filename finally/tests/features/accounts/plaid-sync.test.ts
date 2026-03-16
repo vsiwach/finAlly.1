@@ -1,26 +1,46 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 
-// Hoisted mocks
+// Hoisted mocks - use a chainable mock pattern
+const mockSelectWhere = vi.hoisted(() => vi.fn());
+const mockUpdateWhere = vi.hoisted(() => vi.fn().mockResolvedValue(undefined));
+const mockDeleteWhere = vi.hoisted(() => vi.fn().mockResolvedValue(undefined));
+const mockOnConflictDoUpdate = vi.hoisted(() =>
+  vi.fn().mockResolvedValue(undefined)
+);
+
 const mockDb = vi.hoisted(() => ({
-  select: vi.fn().mockReturnThis(),
-  from: vi.fn().mockReturnThis(),
-  where: vi.fn().mockReturnThis(),
-  insert: vi.fn().mockReturnThis(),
-  values: vi.fn().mockReturnThis(),
-  onConflictDoUpdate: vi.fn().mockReturnThis(),
-  update: vi.fn().mockReturnThis(),
-  set: vi.fn().mockReturnThis(),
-  delete: vi.fn().mockReturnThis(),
-  returning: vi.fn().mockResolvedValue([]),
-  execute: vi.fn().mockResolvedValue([]),
-  inArray: vi.fn(),
+  select: vi.fn().mockReturnValue({
+    from: vi.fn().mockReturnValue({
+      where: mockSelectWhere,
+    }),
+  }),
+  update: vi.fn().mockReturnValue({
+    set: vi.fn().mockReturnValue({
+      where: mockUpdateWhere,
+    }),
+  }),
+  insert: vi.fn().mockReturnValue({
+    values: vi.fn().mockReturnValue({
+      onConflictDoUpdate: mockOnConflictDoUpdate,
+    }),
+  }),
+  delete: vi.fn().mockReturnValue({
+    where: mockDeleteWhere,
+  }),
+  // Track values calls for assertion
+  _lastValues: null as any,
 }));
+
+// Intercept values to capture what was passed
+const origInsert = mockDb.insert;
 
 const mockPlaidClient = vi.hoisted(() => ({
   transactionsSync: vi.fn(),
 }));
 
-const mockDecrypt = vi.hoisted(() => vi.fn((val: string) => `decrypted:${val}`));
+const mockDecrypt = vi.hoisted(() =>
+  vi.fn((val: string) => `decrypted:${val}`)
+);
 
 vi.mock("@/shared/db", () => ({ db: mockDb }));
 
@@ -62,33 +82,31 @@ vi.mock("drizzle-orm", () => ({
 
 import { syncTransactions } from "@/features/accounts/lib/plaid-sync";
 
+// Helper to capture insert values
+let capturedValues: any[] = [];
+
 describe("syncTransactions", () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    // Default: item exists, active, no cursor
-    mockDb.select.mockReturnValue(mockDb);
-    mockDb.from.mockReturnValue(mockDb);
-    mockDb.where.mockReturnValue(mockDb);
-    mockDb.update.mockReturnValue(mockDb);
-    mockDb.set.mockReturnValue(mockDb);
-    mockDb.insert.mockReturnValue(mockDb);
-    mockDb.values.mockReturnValue(mockDb);
-    mockDb.onConflictDoUpdate.mockReturnValue(mockDb);
-    mockDb.delete.mockReturnValue(mockDb);
+    capturedValues = [];
+
+    // Reset chainable mocks
+    const mockValues = vi.fn().mockImplementation((vals: any) => {
+      capturedValues.push(vals);
+      return { onConflictDoUpdate: mockOnConflictDoUpdate };
+    });
+
+    mockDb.insert.mockReturnValue({ values: mockValues });
+    mockDb.update.mockReturnValue({
+      set: vi.fn().mockReturnValue({ where: mockUpdateWhere }),
+    });
+    mockDb.delete.mockReturnValue({ where: mockDeleteWhere });
   });
 
   it("decrypts access token before calling Plaid API", async () => {
-    // Item lookup - return item with no cursor
-    mockDb.where
-      .mockResolvedValueOnce([
-        { id: "item-1", syncCursor: null, status: "active" },
-      ])
-      // Sync lock update returns affected row
-      .mockResolvedValueOnce([{ id: "item-1" }]);
-
-    // Account lookup for FK resolution
-    mockDb.where.mockResolvedValueOnce([
-      { id: "acc-uuid-1", plaidAccountId: "plaid-acc-1" },
+    // Item lookup
+    mockSelectWhere.mockResolvedValueOnce([
+      { id: "item-1", syncCursor: null, status: "active" },
     ]);
 
     mockPlaidClient.transactionsSync.mockResolvedValue({
@@ -101,9 +119,6 @@ describe("syncTransactions", () => {
       },
     });
 
-    // Final cursor update
-    mockDb.where.mockResolvedValueOnce([]);
-
     await syncTransactions("encrypted-token", "plaid-item-id-1");
 
     expect(mockDecrypt).toHaveBeenCalledWith("encrypted-token");
@@ -115,11 +130,9 @@ describe("syncTransactions", () => {
   });
 
   it("uses existing cursor for incremental sync", async () => {
-    mockDb.where
-      .mockResolvedValueOnce([
-        { id: "item-1", syncCursor: "existing-cursor", status: "active" },
-      ])
-      .mockResolvedValueOnce([{ id: "item-1" }]);
+    mockSelectWhere.mockResolvedValueOnce([
+      { id: "item-1", syncCursor: "existing-cursor", status: "active" },
+    ]);
 
     mockPlaidClient.transactionsSync.mockResolvedValue({
       data: {
@@ -131,8 +144,6 @@ describe("syncTransactions", () => {
       },
     });
 
-    mockDb.where.mockResolvedValueOnce([]);
-
     await syncTransactions("encrypted-token", "plaid-item-id-1");
 
     expect(mockPlaidClient.transactionsSync).toHaveBeenCalledWith(
@@ -143,14 +154,13 @@ describe("syncTransactions", () => {
   });
 
   it("maps Plaid transaction fields correctly during upsert", async () => {
-    mockDb.where
-      .mockResolvedValueOnce([
-        { id: "item-1", syncCursor: null, status: "active" },
-      ])
-      .mockResolvedValueOnce([{ id: "item-1" }]);
+    // Item lookup
+    mockSelectWhere.mockResolvedValueOnce([
+      { id: "item-1", syncCursor: null, status: "active" },
+    ]);
 
     // Account FK resolution
-    mockDb.where.mockResolvedValueOnce([
+    mockSelectWhere.mockResolvedValueOnce([
       { id: "acc-uuid-1", plaidAccountId: "plaid-acc-1" },
     ]);
 
@@ -181,15 +191,14 @@ describe("syncTransactions", () => {
       },
     });
 
-    // Final cursor update
-    mockDb.where.mockResolvedValueOnce([]);
-
     await syncTransactions("encrypted-token", "plaid-item-id-1");
 
-    expect(mockDb.values).toHaveBeenCalledWith(
+    expect(capturedValues).toHaveLength(1);
+    expect(capturedValues[0]).toEqual(
       expect.arrayContaining([
         expect.objectContaining({
           plaidTransactionId: "txn-1",
+          plaidAccountId: "acc-uuid-1",
           amount: 42.5,
           date: "2026-03-15",
           name: "Coffee Shop",
@@ -207,12 +216,9 @@ describe("syncTransactions", () => {
 
   it("prevents concurrent syncs with sync lock", async () => {
     // Item is already syncing
-    mockDb.where.mockResolvedValueOnce([
+    mockSelectWhere.mockResolvedValueOnce([
       { id: "item-1", syncCursor: null, status: "syncing" },
     ]);
-
-    // Sync lock update returns empty (already syncing)
-    mockDb.where.mockResolvedValueOnce([]);
 
     await syncTransactions("encrypted-token", "plaid-item-id-1");
 
@@ -221,14 +227,13 @@ describe("syncTransactions", () => {
   });
 
   it("loops when has_more is true", async () => {
-    mockDb.where
-      .mockResolvedValueOnce([
-        { id: "item-1", syncCursor: null, status: "active" },
-      ])
-      .mockResolvedValueOnce([{ id: "item-1" }]);
+    // Item lookup
+    mockSelectWhere.mockResolvedValueOnce([
+      { id: "item-1", syncCursor: null, status: "active" },
+    ]);
 
     // Account FK resolution (called for each page)
-    mockDb.where.mockResolvedValue([
+    mockSelectWhere.mockResolvedValue([
       { id: "acc-uuid-1", plaidAccountId: "plaid-acc-1" },
     ]);
 
@@ -276,11 +281,9 @@ describe("syncTransactions", () => {
   });
 
   it("deletes removed transactions", async () => {
-    mockDb.where
-      .mockResolvedValueOnce([
-        { id: "item-1", syncCursor: "cursor-old", status: "active" },
-      ])
-      .mockResolvedValueOnce([{ id: "item-1" }]);
+    mockSelectWhere.mockResolvedValueOnce([
+      { id: "item-1", syncCursor: "cursor-old", status: "active" },
+    ]);
 
     mockPlaidClient.transactionsSync.mockResolvedValue({
       data: {
@@ -295,10 +298,9 @@ describe("syncTransactions", () => {
       },
     });
 
-    mockDb.where.mockResolvedValueOnce([]);
-
     await syncTransactions("encrypted-token", "plaid-item-id-1");
 
     expect(mockDb.delete).toHaveBeenCalled();
+    expect(mockDeleteWhere).toHaveBeenCalled();
   });
 });
