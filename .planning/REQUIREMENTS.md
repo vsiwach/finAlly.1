@@ -84,10 +84,10 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Product Recommendations
 
-- [ ] **RECS-01**: User can see product recommendations ranked by consumer outcomes (complaint rates, fee structures) not affiliate commissions
-- [ ] **RECS-02**: Recommendations are personalized based on user's financial profile from Plaid data
-- [ ] **RECS-03**: Each recommendation shows the company's CFPB complaint report card alongside product features
-- [ ] **RECS-04**: System explicitly discloses that recommendations are advocacy-based, not commission-based
+- [x] **RECS-01**: User can see product recommendations ranked by consumer outcomes (complaint rates, fee structures) not affiliate commissions
+- [x] **RECS-02**: Recommendations are personalized based on user's financial profile from Plaid data
+- [x] **RECS-03**: Each recommendation shows the company's CFPB complaint report card alongside product features
+- [x] **RECS-04**: System explicitly discloses that recommendations are advocacy-based, not commission-based
 
 ### Design & Trust
 
@@ -190,10 +190,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 | COMPLAINT-04 | Phase 5: Advocacy | Pending |
 | COMPLAINT-05 | Phase 5: Advocacy | Pending |
 | COMPLAINT-06 | Phase 5: Advocacy | Pending |
-| RECS-01 | Phase 5: Advocacy | Pending |
-| RECS-02 | Phase 5: Advocacy | Pending |
-| RECS-03 | Phase 5: Advocacy | Pending |
-| RECS-04 | Phase 5: Advocacy | Pending |
+| RECS-01 | Phase 5: Advocacy | Complete |
+| RECS-02 | Phase 5: Advocacy | Complete |
+| RECS-03 | Phase 5: Advocacy | Complete |
+| RECS-04 | Phase 5: Advocacy | Complete |
 | WORKFLOW-01 | Phase 6: Guided Workflows | Pending |
 | WORKFLOW-02 | Phase 6: Guided Workflows | Pending |
 | WORKFLOW-03 | Phase 6: Guided Workflows | Pending |

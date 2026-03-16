@@ -129,5 +129,5 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6
 | 2. Financial Checkup | 3/3 | Complete   | 2026-03-15 |
 | 3. Connected Accounts | 3/3 | Complete   | 2026-03-16 |
 | 4. Intelligence | 3/3 | Complete   | 2026-03-16 |
-| 5. Advocacy | 0/3 | Not started | - |
+| 5. Advocacy | 1/3 | In Progress|  |
 | 6. Guided Workflows | 0/3 | Not started | - |

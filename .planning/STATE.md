@@ -2,15 +2,15 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: completed
-stopped_at: Phase 5 context gathered
-last_updated: "2026-03-16T18:47:22.617Z"
-last_activity: 2026-03-16 -- Completed 04-03 Intelligence UI and webhook wiring
+status: in-progress
+stopped_at: Completed 05-03 Recommendations
+last_updated: "2026-03-16T21:57:00Z"
+last_activity: 2026-03-16 -- Completed 05-03 Recommendations engine and UI
 progress:
   total_phases: 6
   completed_phases: 4
-  total_plans: 13
-  completed_plans: 13
+  total_plans: 16
+  completed_plans: 16
   percent: 100
 ---
 
@@ -21,23 +21,23 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-15)
 
 **Core value:** Every American consumer gets a 24/7 financial advocate that knows their actual financial situation and fights for them
-**Current focus:** Phase 4: Intelligence Layer -- Complete
+**Current focus:** Phase 5: Advocacy -- In Progress
 
 ## Current Position
 
-Phase: 4 of 6 (Intelligence)
+Phase: 5 of 6 (Advocacy)
 Plan: 3 of 3 in current phase
-Status: Phase Complete
-Last activity: 2026-03-16 -- Completed 04-03 Intelligence UI and webhook wiring
+Status: In Progress
+Last activity: 2026-03-16 -- Completed 05-03 Recommendations engine and UI
 
 Progress: [██████████] 100%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 12
+- Total plans completed: 16
 - Average duration: 5min
-- Total execution time: 0.83 hours
+- Total execution time: 1.17 hours
 
 **By Phase:**
 
@@ -55,6 +55,7 @@ Progress: [██████████] 100%
 *Updated after each plan completion*
 | Phase 04-01 P01 | 4min | 2 tasks | 17 files |
 | Phase 04 P03 | 5min | 3 tasks | 11 files |
+| Phase 05 P03 | 5min | 2 tasks | 12 files |
 
 ## Accumulated Context
 
@@ -104,6 +105,10 @@ Recent decisions affecting current work:
 - [Phase 04]: PATCH handler added to /api/detection for issue dismiss action
 - [Phase 04]: Fire-and-forget runDetection on both SYNC_UPDATES_AVAILABLE and INITIAL_UPDATE webhooks
 - [Phase 04]: Company page as client component for interactive search and report card state
+- [Phase 05-03]: Complaint score uses rates (timely 40%, inverse dispute 30%, log volume 30%) not raw counts
+- [Phase 05-03]: Credit card feature score: APR 50%, annual fee 30%, late fee 20% normalized to 0-100
+- [Phase 05-03]: filterByRelevance deprioritizes current institutions (-15), boosts alternatives (+5) when issues detected
+- [Phase 05-03]: HMDA mortgage integration deferred -- complaint-only ranking with disclosure
 
 ### Pending Todos
 
@@ -118,6 +123,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-16T18:47:22.608Z
-Stopped at: Phase 5 context gathered
-Resume file: .planning/phases/05-advocacy/05-CONTEXT.md
+Last session: 2026-03-16T21:57:00Z
+Stopped at: Completed 05-03 Recommendations
+Resume file: .planning/phases/05-advocacy/05-03-SUMMARY.md
