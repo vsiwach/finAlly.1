@@ -3,6 +3,7 @@ import {
   getEscalationPrompt,
   buildEscalationRequest,
 } from "@/features/complaints/lib/escalation-analyzer";
+import type { StatusHistoryEntry } from "@/features/complaints/lib/types";
 
 describe("escalation-analyzer", () => {
   describe("getEscalationPrompt", () => {
@@ -47,7 +48,7 @@ describe("escalation-analyzer", () => {
       statusHistory: [
         { status: "drafting", date: "2026-01-01T00:00:00Z" },
         { status: "submitted", date: "2026-01-10T00:00:00Z" },
-      ],
+      ] as StatusHistoryEntry[],
       evidence: [
         { transactionId: "tx-1", amount: 35, date: "2026-01-05", name: "Fee" },
       ],
