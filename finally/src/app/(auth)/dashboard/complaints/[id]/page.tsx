@@ -1,4 +1,4 @@
-import { ComplaintEditor } from "@/features/complaints/components/ComplaintEditor";
+import { ComplaintDetail } from "@/features/complaints/components/ComplaintDetail";
 
 export default async function ComplaintDetailPage({
   params,
@@ -9,7 +9,7 @@ export default async function ComplaintDetailPage({
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
-      <ComplaintEditor complaintId={id} />
+      <ComplaintDetail complaintId={id} />
     </div>
   );
 }
