@@ -63,12 +63,12 @@ Plans:
   2. User can see all connected account balances grouped by institution and type, and search/browse categorized transaction history
   3. System handles Plaid webhook events for transaction updates and gracefully manages re-authentication when banks force token refresh
   4. Well-being score updates continuously based on connected Plaid financial data (SCORE-04 dependency satisfied)
-**Plans**: TBD
+**Plans**: 3 plans
 
 Plans:
-- [ ] 03-01: TBD
-- [ ] 03-02: TBD
-- [ ] 03-03: TBD
+- [ ] 03-01-PLAN.md -- Plaid DB schema, SDK client, link/exchange flow, account storage
+- [ ] 03-02-PLAN.md -- Transaction sync engine, webhook verification/dispatch, transaction query
+- [ ] 03-03-PLAN.md -- Accounts UI, disconnect/re-auth flows, transaction browsing, visual checkpoint
 
 ### Phase 4: Intelligence
 **Goal**: Users see their financial institutions held accountable -- misbehavior in their accounts is detected and every company gets a public complaint report card
