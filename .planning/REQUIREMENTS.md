@@ -67,10 +67,10 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Complaint Advocacy
 
-- [ ] **COMPLAINT-01**: User can initiate a complaint from any detected issue with one click
-- [ ] **COMPLAINT-02**: AI drafts complaint narrative using detected issue details, Plaid transaction evidence, and relevant regulations
-- [ ] **COMPLAINT-03**: User can review and edit the AI-drafted complaint before submission
-- [ ] **COMPLAINT-04**: System provides step-by-step guidance through CFPB's complaint portal submission process
+- [x] **COMPLAINT-01**: User can initiate a complaint from any detected issue with one click
+- [x] **COMPLAINT-02**: AI drafts complaint narrative using detected issue details, Plaid transaction evidence, and relevant regulations
+- [x] **COMPLAINT-03**: User can review and edit the AI-drafted complaint before submission
+- [x] **COMPLAINT-04**: System provides step-by-step guidance through CFPB's complaint portal submission process
 - [ ] **COMPLAINT-05**: User can track complaint status and receive updates on company response
 - [ ] **COMPLAINT-06**: System suggests escalation paths when companies fail to respond or resolve unsatisfactorily
 
@@ -184,10 +184,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 | COMPANY-02 | Phase 4: Intelligence | Complete |
 | COMPANY-03 | Phase 4: Intelligence | Complete |
 | COMPANY-04 | Phase 4: Intelligence | Complete |
-| COMPLAINT-01 | Phase 5: Advocacy | Pending |
-| COMPLAINT-02 | Phase 5: Advocacy | Pending |
-| COMPLAINT-03 | Phase 5: Advocacy | Pending |
-| COMPLAINT-04 | Phase 5: Advocacy | Pending |
+| COMPLAINT-01 | Phase 5: Advocacy | Complete |
+| COMPLAINT-02 | Phase 5: Advocacy | Complete |
+| COMPLAINT-03 | Phase 5: Advocacy | Complete |
+| COMPLAINT-04 | Phase 5: Advocacy | Complete |
 | COMPLAINT-05 | Phase 5: Advocacy | Pending |
 | COMPLAINT-06 | Phase 5: Advocacy | Pending |
 | RECS-01 | Phase 5: Advocacy | Complete |

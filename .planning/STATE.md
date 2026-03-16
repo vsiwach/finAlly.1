@@ -2,15 +2,15 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: in-progress
-stopped_at: Completed 05-03 Recommendations
-last_updated: "2026-03-16T21:57:00Z"
-last_activity: 2026-03-16 -- Completed 05-03 Recommendations engine and UI
+status: executing
+stopped_at: Completed 05-01-PLAN.md
+last_updated: "2026-03-16T23:25:27.348Z"
+last_activity: 2026-03-16 -- Completed 05-01 Complaint System
 progress:
   total_phases: 6
   completed_phases: 4
   total_plans: 16
-  completed_plans: 16
+  completed_plans: 15
   percent: 100
 ---
 
@@ -28,7 +28,7 @@ See: .planning/PROJECT.md (updated 2026-03-15)
 Phase: 5 of 6 (Advocacy)
 Plan: 3 of 3 in current phase
 Status: In Progress
-Last activity: 2026-03-16 -- Completed 05-03 Recommendations engine and UI
+Last activity: 2026-03-16 -- Completed 05-01 Complaint System
 
 Progress: [██████████] 100%
 
@@ -56,6 +56,7 @@ Progress: [██████████] 100%
 | Phase 04-01 P01 | 4min | 2 tasks | 17 files |
 | Phase 04 P03 | 5min | 3 tasks | 11 files |
 | Phase 05 P03 | 5min | 2 tasks | 12 files |
+| Phase 05-advocacy P01 | 8min | 2 tasks | 19 files |
 
 ## Accumulated Context
 
@@ -109,6 +110,9 @@ Recent decisions affecting current work:
 - [Phase 05-03]: Credit card feature score: APR 50%, annual fee 30%, late fee 20% normalized to 0-100
 - [Phase 05-03]: filterByRelevance deprioritizes current institutions (-15), boosts alternatives (+5) when issues detected
 - [Phase 05-03]: HMDA mortgage integration deferred -- complaint-only ranking with disclosure
+- [Phase 05-advocacy]: Advocacy framing throughout: potential concern never violation, banned accusatory phrases
+- [Phase 05-advocacy]: Streaming AI narrative into textarea on mount with debounced 1s auto-save via PATCH
+- [Phase 05-advocacy]: StatusHistory as jsonb array with append-on-change for complaint audit trail
 
 ### Pending Todos
 
@@ -123,6 +127,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-16T21:57:00Z
-Stopped at: Completed 05-03 Recommendations
-Resume file: .planning/phases/05-advocacy/05-03-SUMMARY.md
+Last session: 2026-03-16T23:25:27.344Z
+Stopped at: Completed 05-01-PLAN.md
+Resume file: None
