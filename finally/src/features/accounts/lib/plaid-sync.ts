@@ -6,7 +6,7 @@ import {
 } from "@/shared/db/schema/plaid";
 import { plaidClient } from "@/features/accounts/lib/plaid-client";
 import { decrypt } from "@/shared/lib/encryption";
-import { eq, and, ne, inArray } from "drizzle-orm";
+import { eq, and, ne, inArray, sql } from "drizzle-orm";
 
 /**
  * Sync transactions for a Plaid item using cursor-based /transactions/sync.
@@ -92,16 +92,16 @@ export async function syncTransactions(
           .onConflictDoUpdate({
             target: plaidTransactions.plaidTransactionId,
             set: {
-              amount: undefined as any, // placeholder -- drizzle uses the values from the insert
-              date: undefined as any,
-              name: undefined as any,
-              merchantName: undefined as any,
-              categoryPrimary: undefined as any,
-              categoryDetailed: undefined as any,
-              pending: undefined as any,
-              paymentChannel: undefined as any,
-              authorizedDate: undefined as any,
-              logoUrl: undefined as any,
+              amount: sql`excluded.amount`,
+              date: sql`excluded.date`,
+              name: sql`excluded.name`,
+              merchantName: sql`excluded.merchant_name`,
+              categoryPrimary: sql`excluded.category_primary`,
+              categoryDetailed: sql`excluded.category_detailed`,
+              pending: sql`excluded.pending`,
+              paymentChannel: sql`excluded.payment_channel`,
+              authorizedDate: sql`excluded.authorized_date`,
+              logoUrl: sql`excluded.logo_url`,
             },
           });
       }
