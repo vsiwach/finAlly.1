@@ -2,12 +2,13 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 
 // Mock drizzle db
 const mockInsert = vi.fn();
-const mockSelect = vi.fn();
 const mockUpdate = vi.fn();
 const mockValues = vi.fn(() => ({ returning: vi.fn().mockResolvedValue([{ id: "complaint-1" }]) }));
 const mockSet = vi.fn();
 const mockWhere = vi.fn();
-const mockReturning = vi.fn().mockResolvedValue([{ id: "complaint-1" }]);
+
+// selectResults controls what db.select().from().where() returns
+let selectResults: unknown[] = [];
 
 vi.mock("@/shared/db", () => ({
   db: {
@@ -15,22 +16,19 @@ vi.mock("@/shared/db", () => ({
       mockInsert(...args);
       return { values: mockValues };
     },
-    select: (...args: unknown[]) => {
-      mockSelect(...args);
-      return {
-        from: vi.fn(() => ({
-          where: vi.fn((cond: unknown) => {
-            mockWhere(cond);
-            return {
-              orderBy: vi.fn().mockResolvedValue([]),
-              limit: vi.fn(() => ({
-                offset: vi.fn().mockResolvedValue([]),
-              })),
-            };
-          }),
-        })),
-      };
-    },
+    select: () => ({
+      from: () => ({
+        where: (...args: unknown[]) => {
+          mockWhere(...args);
+          const result = selectResults;
+          // Return a thenable that also has orderBy for chaining
+          const promise = Promise.resolve(result);
+          return Object.assign(promise, {
+            orderBy: vi.fn().mockResolvedValue(result),
+          });
+        },
+      }),
+    }),
     update: (...args: unknown[]) => {
       mockUpdate(...args);
       return {
@@ -96,13 +94,13 @@ import {
 
 beforeEach(() => {
   vi.clearAllMocks();
+  selectResults = [];
 });
 
 describe("complaint-queries", () => {
   describe("createComplaintFromIssue", () => {
     it("inserts a complaint record with mapped product from issue type", async () => {
-      // Mock the select for fetching the issue
-      const mockIssue = {
+      selectResults = [{
         id: "issue-1",
         userId: "user-1",
         type: "excessive_fee",
@@ -112,15 +110,7 @@ describe("complaint-queries", () => {
         estimatedImpact: 35,
         regulation: "EFTA",
         institutionName: "Big Bank",
-      };
-
-      // Override select mock for this test
-      const mockFrom = vi.fn(() => ({
-        where: vi.fn().mockResolvedValue([mockIssue]),
-      }));
-      vi.mocked(mockSelect).mockImplementationOnce((...args: unknown[]) => {
-        return { from: mockFrom } as unknown as void;
-      });
+      }];
 
       const result = await createComplaintFromIssue("user-1", "issue-1");
       expect(mockInsert).toHaveBeenCalled();
@@ -130,15 +120,17 @@ describe("complaint-queries", () => {
 
   describe("getComplaintsForUser", () => {
     it("queries complaints filtered by userId", async () => {
-      await getComplaintsForUser("user-1");
-      expect(mockSelect).toHaveBeenCalled();
+      const result = await getComplaintsForUser("user-1");
+      expect(mockWhere).toHaveBeenCalled();
+      expect(result).toEqual([]);
     });
   });
 
   describe("getComplaint", () => {
     it("queries single complaint with userId check", async () => {
-      await getComplaint("complaint-1", "user-1");
-      expect(mockSelect).toHaveBeenCalled();
+      const result = await getComplaint("complaint-1", "user-1");
+      expect(mockWhere).toHaveBeenCalled();
+      expect(result).toBeNull();
     });
   });
 
@@ -150,10 +142,19 @@ describe("complaint-queries", () => {
     });
 
     it("appends to statusHistory when status changes", async () => {
+      // getComplaint is called internally to fetch current statusHistory
+      selectResults = [{
+        id: "complaint-1",
+        userId: "user-1",
+        statusHistory: [{ status: "drafting", date: "2026-01-01T00:00:00Z" }],
+      }];
+
       await updateComplaint("complaint-1", "user-1", { status: "ready" as const });
       expect(mockUpdate).toHaveBeenCalled();
       const setArg = mockSet.mock.calls[0]?.[0];
       expect(setArg).toBeDefined();
+      expect(setArg.statusHistory).toHaveLength(2);
+      expect(setArg.statusHistory[1].status).toBe("ready");
     });
   });
 });

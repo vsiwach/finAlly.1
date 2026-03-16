@@ -6,6 +6,7 @@ import * as checkupSchema from "./schema/checkup";
 import * as embeddingsSchema from "./schema/embeddings";
 import * as plaidSchema from "./schema/plaid";
 import * as detectionSchema from "./schema/detection";
+import * as complaintsSchema from "./schema/complaints";
 
 const sql = neon(process.env.DATABASE_URL!);
 
@@ -17,5 +18,6 @@ export const db = drizzle(sql, {
     ...embeddingsSchema,
     ...plaidSchema,
     ...detectionSchema,
+    ...complaintsSchema,
   },
 });
