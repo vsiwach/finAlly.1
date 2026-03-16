@@ -21,6 +21,8 @@ const navLinks = [
   { href: "/checkup", label: "Checkup" },
   { href: "/lookup", label: "Lookup" },
   { href: "/dashboard", label: "Dashboard" },
+  { href: "/dashboard/complaints", label: "Complaints" },
+  { href: "/dashboard/recommendations", label: "Recommendations" },
 ];
 
 export function AppShell({ children, user, showSignIn = false }: AppShellProps) {

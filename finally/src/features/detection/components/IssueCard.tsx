@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { useRouter } from "next/navigation";
 import {
   AlertTriangle,
   TrendingUp,
@@ -10,6 +11,7 @@ import {
   Shield,
   ChevronDown,
   ChevronUp,
+  FileText,
   X,
 } from "lucide-react";
 import { formatCurrency, formatDate } from "@/features/design-system/lib/formatters";
@@ -59,13 +61,36 @@ const REGULATION_INFO: Record<string, string> = {
 interface IssueCardProps {
   issue: IssueCardData;
   onDismiss?: (id: string) => void;
+  onDraftComplaint?: (id: string) => void;
 }
 
-export function IssueCard({ issue, onDismiss }: IssueCardProps) {
+export function IssueCard({ issue, onDismiss, onDraftComplaint }: IssueCardProps) {
+  const router = useRouter();
   const [expanded, setExpanded] = useState(false);
   const [dismissing, setDismissing] = useState(false);
+  const [draftingComplaint, setDraftingComplaint] = useState(false);
 
   const Icon = TYPE_ICONS[issue.type];
+
+  async function handleDraftComplaint() {
+    setDraftingComplaint(true);
+    try {
+      const res = await fetch("/api/complaints", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ issueId: issue.id }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        onDraftComplaint?.(issue.id);
+        router.push(`/dashboard/complaints/${data.id}`);
+      }
+    } catch (err) {
+      console.error("Failed to create complaint:", err);
+    } finally {
+      setDraftingComplaint(false);
+    }
+  }
 
   async function handleDismiss() {
     setDismissing(true);
@@ -163,18 +188,33 @@ export function IssueCard({ issue, onDismiss }: IssueCardProps) {
           )}
         </div>
 
-        {/* Dismiss button */}
-        {issue.status !== "dismissed" && (
-          <Button
-            variant="ghost"
-            size="sm"
-            className="flex-shrink-0 text-muted-foreground hover:text-foreground"
-            onClick={handleDismiss}
-            disabled={dismissing}
-          >
-            <X className="h-4 w-4" />
-          </Button>
-        )}
+        {/* Action buttons */}
+        <div className="flex flex-shrink-0 flex-col gap-1">
+          {issue.status !== "dismissed" && (
+            <>
+              <Button
+                variant="ghost"
+                size="sm"
+                className="text-muted-foreground hover:text-foreground"
+                onClick={handleDraftComplaint}
+                disabled={draftingComplaint}
+                title="Draft Complaint"
+              >
+                <FileText className="h-4 w-4" />
+              </Button>
+              <Button
+                variant="ghost"
+                size="sm"
+                className="text-muted-foreground hover:text-foreground"
+                onClick={handleDismiss}
+                disabled={dismissing}
+                title="Dismiss"
+              >
+                <X className="h-4 w-4" />
+              </Button>
+            </>
+          )}
+        </div>
       </div>
     </div>
   );
