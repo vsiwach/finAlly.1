@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 03-01 Plaid infrastructure
-last_updated: "2026-03-16T05:20:27Z"
-last_activity: 2026-03-16 -- Completed 03-01 Plaid infrastructure (schema, client, link/exchange)
+stopped_at: Completed 03-02 Transaction sync & webhooks
+last_updated: "2026-03-16T05:28:01Z"
+last_activity: 2026-03-16 -- Completed 03-02 Transaction sync, webhooks, transaction query
 progress:
   total_phases: 6
   completed_phases: 2
   total_plans: 10
-  completed_plans: 8
-  percent: 80
+  completed_plans: 9
+  percent: 90
 ---
 
 # Project State
@@ -26,11 +26,11 @@ See: .planning/PROJECT.md (updated 2026-03-15)
 ## Current Position
 
 Phase: 3 of 6 (Connected Accounts)
-Plan: 1 of 3 in current phase
+Plan: 2 of 3 in current phase
 Status: Executing
-Last activity: 2026-03-16 -- Completed 03-01 Plaid infrastructure (schema, client, link/exchange)
+Last activity: 2026-03-16 -- Completed 03-02 Transaction sync, webhooks, transaction query
 
-Progress: [████████░░] 80%
+Progress: [█████████░] 90%
 
 ## Performance Metrics
 
@@ -45,10 +45,10 @@ Progress: [████████░░] 80%
 |-------|-------|-------|----------|
 | 01-foundation | 4 | 26min | 6min |
 | 02-financial-checkup | 3 | 13min | 4min |
-| 03-connected-accounts | 1 | 3min | 3min |
+| 03-connected-accounts | 2 | 8min | 4min |
 
 **Recent Trend:**
-- Last 5 plans: 01-04 (1min), 02-01 (3min), 02-02 (5min), 02-03 (5min), 03-01 (3min)
+- Last 5 plans: 02-01 (3min), 02-02 (5min), 02-03 (5min), 03-01 (3min), 03-02 (5min)
 - Trend: Stable
 
 *Updated after each plan completion*
@@ -86,6 +86,9 @@ Recent decisions affecting current work:
 - 03-01: Drizzle relations for plaidItems->plaidAccounts->plaidTransactions enabling query API with nested includes
 - 03-01: Four indexes on plaidTransactions (accountId, date, category, merchant) for query performance
 - 03-01: Access token kept plaintext in memory for accountsGet, only encrypted when written to DB
+- 03-02: Status-check sync lock (item.status === 'syncing') instead of UPDATE...RETURNING for simpler testing
+- 03-02: crypto.timingSafeEqual instead of secure-compare for constant-time webhook body hash comparison
+- 03-02: Join-based transaction query (innerJoin across 3 tables) for proper filter/search/pagination
 
 ### Pending Todos
 
@@ -100,6 +103,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-16T05:20:27Z
-Stopped at: Completed 03-01 Plaid infrastructure
-Resume file: .planning/phases/03-connected-accounts/03-01-SUMMARY.md
+Last session: 2026-03-16T05:28:01Z
+Stopped at: Completed 03-02 Transaction sync & webhooks
+Resume file: .planning/phases/03-connected-accounts/03-02-SUMMARY.md

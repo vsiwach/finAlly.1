@@ -14,7 +14,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Foundation** - Auth, encryption, CFPB data pipeline, design system
 - [x] **Phase 2: Financial Checkup** - Well-being assessment, scoring, AI agent with CFPB knowledge (completed 2026-03-15)
-- [ ] **Phase 3: Connected Accounts** - Plaid integration, account dashboard, transaction history
+- [x] **Phase 3: Connected Accounts** - Plaid integration, account dashboard, transaction history (completed 2026-03-16)
 - [ ] **Phase 4: Intelligence** - Misbehavior detection engine, company report cards
 - [ ] **Phase 5: Advocacy** - Complaint drafting and filing guidance, advocacy-first recommendations
 - [ ] **Phase 6: Guided Workflows** - Structured financial decision workflows
@@ -127,7 +127,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6
 |-------|----------------|--------|-----------|
 | 1. Foundation | 4/4 | Complete | 2026-03-15 |
 | 2. Financial Checkup | 3/3 | Complete   | 2026-03-15 |
-| 3. Connected Accounts | 0/3 | Not started | - |
+| 3. Connected Accounts | 3/3 | Complete   | 2026-03-16 |
 | 4. Intelligence | 0/3 | Not started | - |
 | 5. Advocacy | 0/3 | Not started | - |
 | 6. Guided Workflows | 0/3 | Not started | - |
