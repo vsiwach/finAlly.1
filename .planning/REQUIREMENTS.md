@@ -51,11 +51,11 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Misbehavior Detection
 
-- [ ] **DETECT-01**: System scans transactions for excessive fees (overdraft, hidden charges, unusual fee patterns) compared to industry norms
-- [ ] **DETECT-02**: System analyzes user's APR and rates against current market averages and flags unfavorable terms
-- [ ] **DETECT-03**: System identifies suspicious patterns (unauthorized charges, duplicate billing, unexplained debits)
-- [ ] **DETECT-04**: System flags potential compliance violations (TILA, FCRA, FDCPA) based on transaction patterns and account terms
-- [ ] **DETECT-05**: User receives in-app alerts when misbehavior is detected with clear explanation of the issue
+- [x] **DETECT-01**: System scans transactions for excessive fees (overdraft, hidden charges, unusual fee patterns) compared to industry norms
+- [x] **DETECT-02**: System analyzes user's APR and rates against current market averages and flags unfavorable terms
+- [x] **DETECT-03**: System identifies suspicious patterns (unauthorized charges, duplicate billing, unexplained debits)
+- [x] **DETECT-04**: System flags potential compliance violations (TILA, FCRA, FDCPA) based on transaction patterns and account terms
+- [x] **DETECT-05**: User receives in-app alerts when misbehavior is detected with clear explanation of the issue
 - [ ] **DETECT-06**: User can view all detected issues in a prioritized issues dashboard
 
 ### Company Intelligence
@@ -174,11 +174,11 @@ Which phases cover which requirements. Updated during roadmap creation.
 | PLAID-04 | Phase 3: Connected Accounts | Complete |
 | PLAID-05 | Phase 3: Connected Accounts | Complete |
 | PLAID-06 | Phase 3: Connected Accounts | Complete |
-| DETECT-01 | Phase 4: Intelligence | Pending |
-| DETECT-02 | Phase 4: Intelligence | Pending |
-| DETECT-03 | Phase 4: Intelligence | Pending |
-| DETECT-04 | Phase 4: Intelligence | Pending |
-| DETECT-05 | Phase 4: Intelligence | Pending |
+| DETECT-01 | Phase 4: Intelligence | Complete |
+| DETECT-02 | Phase 4: Intelligence | Complete |
+| DETECT-03 | Phase 4: Intelligence | Complete |
+| DETECT-04 | Phase 4: Intelligence | Complete |
+| DETECT-05 | Phase 4: Intelligence | Complete |
 | DETECT-06 | Phase 4: Intelligence | Pending |
 | COMPANY-01 | Phase 4: Intelligence | Complete |
 | COMPANY-02 | Phase 4: Intelligence | Complete |
