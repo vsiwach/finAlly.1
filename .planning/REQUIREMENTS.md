@@ -60,10 +60,10 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Company Intelligence
 
-- [ ] **COMPANY-01**: User can look up any financial company's CFPB complaint report card
-- [ ] **COMPANY-02**: Report card shows complaint volume, resolution rates, timely response rates, and common complaint categories
-- [ ] **COMPANY-03**: Report card compares company metrics against industry averages
-- [ ] **COMPANY-04**: User's connected institutions are automatically scored with their report card data
+- [x] **COMPANY-01**: User can look up any financial company's CFPB complaint report card
+- [x] **COMPANY-02**: Report card shows complaint volume, resolution rates, timely response rates, and common complaint categories
+- [x] **COMPANY-03**: Report card compares company metrics against industry averages
+- [x] **COMPANY-04**: User's connected institutions are automatically scored with their report card data
 
 ### Complaint Advocacy
 
@@ -180,10 +180,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 | DETECT-04 | Phase 4: Intelligence | Pending |
 | DETECT-05 | Phase 4: Intelligence | Pending |
 | DETECT-06 | Phase 4: Intelligence | Pending |
-| COMPANY-01 | Phase 4: Intelligence | Pending |
-| COMPANY-02 | Phase 4: Intelligence | Pending |
-| COMPANY-03 | Phase 4: Intelligence | Pending |
-| COMPANY-04 | Phase 4: Intelligence | Pending |
+| COMPANY-01 | Phase 4: Intelligence | Complete |
+| COMPANY-02 | Phase 4: Intelligence | Complete |
+| COMPANY-03 | Phase 4: Intelligence | Complete |
+| COMPANY-04 | Phase 4: Intelligence | Complete |
 | COMPLAINT-01 | Phase 5: Advocacy | Pending |
 | COMPLAINT-02 | Phase 5: Advocacy | Pending |
 | COMPLAINT-03 | Phase 5: Advocacy | Pending |

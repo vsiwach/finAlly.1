@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: completed
-stopped_at: Completed 03-03 Accounts UI + disconnect/reauth (Phase 3 complete)
-last_updated: "2026-03-16T05:35:06.942Z"
-last_activity: 2026-03-16 -- Completed 03-03 Accounts UI, disconnect, reauth, score
+status: executing
+stopped_at: Completed 04-01-PLAN.md
+last_updated: "2026-03-16T05:57:33.025Z"
+last_activity: 2026-03-16 -- Completed 04-02 Company Intelligence backend
 progress:
   total_phases: 6
   completed_phases: 3
-  total_plans: 10
-  completed_plans: 10
-  percent: 100
+  total_plans: 13
+  completed_plans: 12
+  percent: 92
 ---
 
 # Project State
@@ -21,23 +21,23 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-15)
 
 **Core value:** Every American consumer gets a 24/7 financial advocate that knows their actual financial situation and fights for them
-**Current focus:** Phase 3: Connected Accounts
+**Current focus:** Phase 4: Intelligence Layer
 
 ## Current Position
 
-Phase: 3 of 6 (Connected Accounts)
-Plan: 3 of 3 in current phase
-Status: Phase Complete
-Last activity: 2026-03-16 -- Completed 03-03 Accounts UI, disconnect, reauth, score
+Phase: 4 of 6 (Intelligence)
+Plan: 2 of 3 in current phase
+Status: In Progress
+Last activity: 2026-03-16 -- Completed 04-02 Company Intelligence backend
 
-Progress: [██████████] 100%
+Progress: [█████████░] 92%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 10
+- Total plans completed: 12
 - Average duration: 5min
-- Total execution time: 0.73 hours
+- Total execution time: 0.83 hours
 
 **By Phase:**
 
@@ -46,12 +46,14 @@ Progress: [██████████] 100%
 | 01-foundation | 4 | 26min | 6min |
 | 02-financial-checkup | 3 | 13min | 4min |
 | 03-connected-accounts | 3 | 13min | 4min |
+| 04-intelligence | 2 | 10min | 5min |
 
 **Recent Trend:**
-- Last 5 plans: 02-02 (5min), 02-03 (5min), 03-01 (3min), 03-02 (5min), 03-03 (5min)
+- Last 5 plans: 03-01 (3min), 03-02 (5min), 03-03 (5min), 04-01 (5min), 04-02 (5min)
 - Trend: Stable
 
 *Updated after each plan completion*
+| Phase 04-01 P01 | 4min | 2 tasks | 17 files |
 
 ## Accumulated Context
 
@@ -92,6 +94,12 @@ Recent decisions affecting current work:
 - 03-03: Plaid update mode uses access_token param with NO products array per Plaid docs
 - 03-03: Added itemId to getAccountsGroupedByInstitution return for disconnect button wiring
 - 03-03: Client-side debounced search (300ms) with server pagination for transactions
+- 04-02: Case-insensitive hardcoded map + suggestCompany API fallback for Plaid-to-CFPB name resolution
+- 04-02: Promise.allSettled with try/catch inside map to preserve cfpbName on report card fetch failure
+- 04-02: _resetCache export for testing in-memory TTL cache without test coupling
+- [Phase 04-01]: Exclude-self average for unusually large transaction detection to avoid outlier bias
+- [Phase 04-01]: Educational framing in compliance detector: potential concern never violation
+- [Phase 04-01]: SHA-256 fingerprint from sorted evidence IDs + type for issue deduplication
 
 ### Pending Todos
 
@@ -106,6 +114,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-16T05:28:22Z
-Stopped at: Completed 03-03 Accounts UI + disconnect/reauth (Phase 3 complete)
-Resume file: .planning/phases/03-connected-accounts/03-03-SUMMARY.md
+Last session: 2026-03-16T05:57:29.542Z
+Stopped at: Completed 04-01-PLAN.md
+Resume file: None
