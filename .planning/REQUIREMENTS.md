@@ -56,7 +56,7 @@ Requirements for initial release. Each maps to roadmap phases.
 - [x] **DETECT-03**: System identifies suspicious patterns (unauthorized charges, duplicate billing, unexplained debits)
 - [x] **DETECT-04**: System flags potential compliance violations (TILA, FCRA, FDCPA) based on transaction patterns and account terms
 - [x] **DETECT-05**: User receives in-app alerts when misbehavior is detected with clear explanation of the issue
-- [ ] **DETECT-06**: User can view all detected issues in a prioritized issues dashboard
+- [x] **DETECT-06**: User can view all detected issues in a prioritized issues dashboard
 
 ### Company Intelligence
 
@@ -179,7 +179,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | DETECT-03 | Phase 4: Intelligence | Complete |
 | DETECT-04 | Phase 4: Intelligence | Complete |
 | DETECT-05 | Phase 4: Intelligence | Complete |
-| DETECT-06 | Phase 4: Intelligence | Pending |
+| DETECT-06 | Phase 4: Intelligence | Complete |
 | COMPANY-01 | Phase 4: Intelligence | Complete |
 | COMPANY-02 | Phase 4: Intelligence | Complete |
 | COMPANY-03 | Phase 4: Intelligence | Complete |
