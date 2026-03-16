@@ -2,6 +2,7 @@ import { db } from "@/shared/db";
 import { plaidItems } from "@/shared/db/schema/plaid";
 import { plaidClient } from "@/features/accounts/lib/plaid-client";
 import { syncTransactions } from "@/features/accounts/lib/plaid-sync";
+import { runDetection } from "@/features/detection/lib/detection-engine";
 import { importJWK, jwtVerify } from "jose";
 import { eq } from "drizzle-orm";
 import crypto from "crypto";
@@ -81,8 +82,15 @@ export async function dispatchWebhook(webhook: WebhookPayload): Promise<void> {
   }
 
   if (webhook_type === "TRANSACTIONS") {
-    if (webhook_code === "SYNC_UPDATES_AVAILABLE") {
+    if (
+      webhook_code === "SYNC_UPDATES_AVAILABLE" ||
+      webhook_code === "INITIAL_UPDATE"
+    ) {
       await syncTransactions(item.accessToken, item.plaidItemId);
+      // Fire-and-forget: run detection asynchronously after successful sync
+      runDetection(item.userId).catch((err) =>
+        console.error("Detection run failed after webhook sync:", err)
+      );
     }
   } else if (webhook_type === "ITEM") {
     if (webhook_code === "ERROR" || webhook_code === "PENDING_EXPIRATION") {
