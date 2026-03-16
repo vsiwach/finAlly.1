@@ -93,6 +93,7 @@ export async function getAccountsGroupedByInstitution(userId: string) {
   });
 
   return items.map((item) => ({
+    itemId: item.id,
     institutionName: item.institutionName,
     institutionId: item.institutionId,
     status: item.status,

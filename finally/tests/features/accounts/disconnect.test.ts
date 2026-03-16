@@ -1,12 +1,20 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 
-// Hoisted mocks
-const mockItemRemove = vi.fn();
-const mockDelete = vi.fn().mockReturnThis();
-const mockDeleteWhere = vi.fn().mockResolvedValue([]);
-const mockSelect = vi.fn().mockReturnThis();
-const mockSelectFrom = vi.fn().mockReturnThis();
-const mockSelectWhere = vi.fn();
+const {
+  mockItemRemove,
+  mockDelete,
+  mockDeleteWhere,
+  mockSelect,
+  mockSelectFrom,
+  mockSelectWhere,
+} = vi.hoisted(() => ({
+  mockItemRemove: vi.fn(),
+  mockDelete: vi.fn().mockReturnThis(),
+  mockDeleteWhere: vi.fn().mockResolvedValue([]),
+  mockSelect: vi.fn().mockReturnThis(),
+  mockSelectFrom: vi.fn().mockReturnThis(),
+  mockSelectWhere: vi.fn(),
+}));
 
 vi.mock("@/features/accounts/lib/plaid-client", () => ({
   plaidClient: {
