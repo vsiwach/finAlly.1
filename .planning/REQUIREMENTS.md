@@ -46,8 +46,8 @@ Requirements for initial release. Each maps to roadmap phases.
 - [x] **PLAID-02**: User can see all connected account balances grouped by institution and account type
 - [x] **PLAID-03**: User can view and search categorized transaction history across all connected accounts
 - [x] **PLAID-04**: System handles Plaid webhook events for transaction updates and item health changes
-- [ ] **PLAID-05**: User can disconnect any linked account and delete associated data
-- [ ] **PLAID-06**: System handles Plaid re-authentication gracefully when banks force token refresh
+- [x] **PLAID-05**: User can disconnect any linked account and delete associated data
+- [x] **PLAID-06**: System handles Plaid re-authentication gracefully when banks force token refresh
 
 ### Misbehavior Detection
 
@@ -172,8 +172,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | PLAID-02 | Phase 3: Connected Accounts | Complete |
 | PLAID-03 | Phase 3: Connected Accounts | Complete |
 | PLAID-04 | Phase 3: Connected Accounts | Complete |
-| PLAID-05 | Phase 3: Connected Accounts | Pending |
-| PLAID-06 | Phase 3: Connected Accounts | Pending |
+| PLAID-05 | Phase 3: Connected Accounts | Complete |
+| PLAID-06 | Phase 3: Connected Accounts | Complete |
 | DETECT-01 | Phase 4: Intelligence | Pending |
 | DETECT-02 | Phase 4: Intelligence | Pending |
 | DETECT-03 | Phase 4: Intelligence | Pending |
