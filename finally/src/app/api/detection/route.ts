@@ -1,5 +1,5 @@
 import { auth } from "@/features/auth/lib/auth";
-import { getIssuesForUser, getIssueCounts } from "@/features/detection/lib/detection-queries";
+import { getIssuesForUser, getIssueCounts, updateIssueStatus } from "@/features/detection/lib/detection-queries";
 
 export async function GET(req: Request) {
   try {
@@ -34,6 +34,42 @@ export async function GET(req: Request) {
     console.error("Failed to fetch detected issues:", error);
     return Response.json(
       { error: "Failed to fetch detected issues" },
+      { status: 500 }
+    );
+  }
+}
+
+export async function PATCH(req: Request) {
+  try {
+    const session = await auth();
+    if (!session?.user?.id) {
+      return Response.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
+    const body = await req.json();
+    const { issueId, status } = body;
+
+    if (!issueId || !status) {
+      return Response.json(
+        { error: "issueId and status are required" },
+        { status: 400 }
+      );
+    }
+
+    const validStatuses = ["new", "viewed", "dismissed", "resolved"];
+    if (!validStatuses.includes(status)) {
+      return Response.json(
+        { error: `Invalid status. Must be one of: ${validStatuses.join(", ")}` },
+        { status: 400 }
+      );
+    }
+
+    await updateIssueStatus(issueId, session.user.id, status);
+    return Response.json({ success: true });
+  } catch (error) {
+    console.error("Failed to update issue status:", error);
+    return Response.json(
+      { error: "Failed to update issue status" },
       { status: 500 }
     );
   }
