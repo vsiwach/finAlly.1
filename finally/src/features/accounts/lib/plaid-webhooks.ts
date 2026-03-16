@@ -5,7 +5,6 @@ import { syncTransactions } from "@/features/accounts/lib/plaid-sync";
 import { importJWK, jwtVerify } from "jose";
 import { eq } from "drizzle-orm";
 import crypto from "crypto";
-import secureCompare from "secure-compare";
 
 /**
  * Verify a Plaid webhook JWT signature and body hash.
@@ -47,8 +46,13 @@ export async function verifyPlaidWebhook(
   // Compute SHA-256 of body
   const bodyHash = crypto.createHash("sha256").update(body).digest("hex");
 
-  // Constant-time compare
-  if (!secureCompare(bodyHash, payload.request_body_sha256 as string)) {
+  // Constant-time compare using Node.js crypto
+  const expectedHash = payload.request_body_sha256 as string;
+  const hashesMatch =
+    bodyHash.length === expectedHash.length &&
+    crypto.timingSafeEqual(Buffer.from(bodyHash), Buffer.from(expectedHash));
+
+  if (!hashesMatch) {
     throw new Error("Webhook body hash mismatch");
   }
 }

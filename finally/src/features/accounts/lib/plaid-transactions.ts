@@ -1,24 +1,17 @@
-import { eq, and, gte, lte, like, or, sql, desc } from "drizzle-orm";
 import { db } from "@/shared/db";
 import {
   plaidItems,
   plaidAccounts,
   plaidTransactions,
 } from "@/shared/db/schema/plaid";
+import { eq, and, gte, lte, ilike, or, sql, count } from "drizzle-orm";
 
-export interface TransactionQueryOptions {
-  search?: string;
-  category?: string;
-  startDate?: string;
-  endDate?: string;
-  limit?: number;
-  offset?: number;
-}
-
+/**
+ * A transaction row with display-relevant fields including
+ * denormalized account and institution names.
+ */
 export interface TransactionRow {
   id: string;
-  plaidAccountId: string;
-  plaidTransactionId: string;
   amount: number;
   date: string;
   name: string | null;
@@ -27,52 +20,60 @@ export interface TransactionRow {
   categoryDetailed: string | null;
   pending: number | null;
   paymentChannel: string | null;
+  authorizedDate: string | null;
   logoUrl: string | null;
+  accountName: string;
+  institutionName: string | null;
+}
+
+export interface GetTransactionsOptions {
+  search?: string;
+  category?: string;
+  accountId?: string;
+  startDate?: string;
+  endDate?: string;
+  limit?: number;
+  offset?: number;
 }
 
 /**
- * Get transactions for a user with optional filtering and pagination.
- * Joins through plaidAccounts -> plaidItems to verify user ownership.
+ * Get transactions for a user with optional search, filtering, and pagination.
+ *
+ * Joins plaidTransactions -> plaidAccounts -> plaidItems to filter by userId
+ * and denormalize account/institution names.
  */
 export async function getTransactions(
   userId: string,
-  options: TransactionQueryOptions = {}
+  options: GetTransactionsOptions = {}
 ): Promise<{ transactions: TransactionRow[]; total: number }> {
-  const { search, category, startDate, endDate, limit = 50, offset = 0 } = options;
+  const {
+    search,
+    category,
+    accountId,
+    startDate,
+    endDate,
+    limit = 50,
+    offset = 0,
+  } = options;
 
-  // Get all account IDs for this user
-  const items = await db.query.plaidItems.findMany({
-    where: eq(plaidItems.userId, userId),
-    with: { accounts: true },
-  });
-
-  const accountIds = items.flatMap((item) =>
-    item.accounts.map((acct) => acct.id)
-  );
-
-  if (accountIds.length === 0) {
-    return { transactions: [], total: 0 };
-  }
-
-  // Build conditions
-  const conditions = [
-    sql`${plaidTransactions.plaidAccountId} in (${sql.join(
-      accountIds.map((id) => sql`${id}`),
-      sql`, `
-    )})`,
-  ];
+  // Build WHERE conditions
+  const conditions = [eq(plaidItems.userId, userId)];
 
   if (search) {
     conditions.push(
       or(
-        like(plaidTransactions.name, `%${search}%`),
-        like(plaidTransactions.merchantName, `%${search}%`)
+        ilike(plaidTransactions.name, `%${search}%`),
+        ilike(plaidTransactions.merchantName, `%${search}%`)
       )!
     );
   }
 
   if (category) {
     conditions.push(eq(plaidTransactions.categoryPrimary, category));
+  }
+
+  if (accountId) {
+    conditions.push(eq(plaidAccounts.id, accountId));
   }
 
   if (startDate) {
@@ -87,55 +88,69 @@ export async function getTransactions(
 
   // Get total count
   const [countResult] = await db
-    .select({ count: sql<number>`count(*)` })
+    .select({ value: count() })
     .from(plaidTransactions)
+    .innerJoin(
+      plaidAccounts,
+      eq(plaidTransactions.plaidAccountId, plaidAccounts.id)
+    )
+    .innerJoin(plaidItems, eq(plaidAccounts.plaidItemId, plaidItems.id))
     .where(whereClause);
 
-  const total = countResult?.count ?? 0;
+  const total = countResult?.value ?? 0;
 
-  // Get paginated results
-  const transactions = await db
-    .select()
+  // Get paginated transactions
+  const rows = await db
+    .select({
+      id: plaidTransactions.id,
+      amount: plaidTransactions.amount,
+      date: plaidTransactions.date,
+      name: plaidTransactions.name,
+      merchantName: plaidTransactions.merchantName,
+      categoryPrimary: plaidTransactions.categoryPrimary,
+      categoryDetailed: plaidTransactions.categoryDetailed,
+      pending: plaidTransactions.pending,
+      paymentChannel: plaidTransactions.paymentChannel,
+      authorizedDate: plaidTransactions.authorizedDate,
+      logoUrl: plaidTransactions.logoUrl,
+      accountName: plaidAccounts.name,
+      institutionName: plaidItems.institutionName,
+    })
     .from(plaidTransactions)
+    .innerJoin(
+      plaidAccounts,
+      eq(plaidTransactions.plaidAccountId, plaidAccounts.id)
+    )
+    .innerJoin(plaidItems, eq(plaidAccounts.plaidItemId, plaidItems.id))
     .where(whereClause)
-    .orderBy(desc(plaidTransactions.date))
+    .orderBy(sql`${plaidTransactions.date} DESC`)
     .limit(limit)
     .offset(offset);
 
-  return { transactions: transactions as TransactionRow[], total };
+  return {
+    transactions: rows as TransactionRow[],
+    total,
+  };
 }
 
 /**
- * Get distinct transaction categories for a user (for filter dropdown).
+ * Get distinct transaction categories for a user (for filter dropdown UI).
  */
 export async function getTransactionCategories(
   userId: string
 ): Promise<string[]> {
-  const items = await db.query.plaidItems.findMany({
-    where: eq(plaidItems.userId, userId),
-    with: { accounts: true },
-  });
-
-  const accountIds = items.flatMap((item) =>
-    item.accounts.map((acct) => acct.id)
-  );
-
-  if (accountIds.length === 0) {
-    return [];
-  }
-
-  const results = await db
+  const rows = await db
     .selectDistinct({ category: plaidTransactions.categoryPrimary })
     .from(plaidTransactions)
-    .where(
-      sql`${plaidTransactions.plaidAccountId} in (${sql.join(
-        accountIds.map((id) => sql`${id}`),
-        sql`, `
-      )})`
+    .innerJoin(
+      plaidAccounts,
+      eq(plaidTransactions.plaidAccountId, plaidAccounts.id)
     )
-    .orderBy(plaidTransactions.categoryPrimary);
+    .innerJoin(plaidItems, eq(plaidAccounts.plaidItemId, plaidItems.id))
+    .where(eq(plaidItems.userId, userId));
 
-  return results
+  return rows
     .map((r) => r.category)
-    .filter((c): c is string => c !== null);
+    .filter((c): c is string => c !== null)
+    .sort();
 }
