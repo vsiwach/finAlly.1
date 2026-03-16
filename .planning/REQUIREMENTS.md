@@ -42,8 +42,8 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Plaid Financial Data
 
-- [ ] **PLAID-01**: User can connect bank accounts via Plaid Link with clear explanation of what data is accessed
-- [ ] **PLAID-02**: User can see all connected account balances grouped by institution and account type
+- [x] **PLAID-01**: User can connect bank accounts via Plaid Link with clear explanation of what data is accessed
+- [x] **PLAID-02**: User can see all connected account balances grouped by institution and account type
 - [ ] **PLAID-03**: User can view and search categorized transaction history across all connected accounts
 - [ ] **PLAID-04**: System handles Plaid webhook events for transaction updates and item health changes
 - [ ] **PLAID-05**: User can disconnect any linked account and delete associated data
@@ -168,8 +168,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | AGENT-03 | Phase 2: Financial Checkup | Complete |
 | AGENT-04 | Phase 2: Financial Checkup | Complete |
 | AGENT-05 | Phase 2: Financial Checkup | Complete |
-| PLAID-01 | Phase 3: Connected Accounts | Pending |
-| PLAID-02 | Phase 3: Connected Accounts | Pending |
+| PLAID-01 | Phase 3: Connected Accounts | Complete |
+| PLAID-02 | Phase 3: Connected Accounts | Complete |
 | PLAID-03 | Phase 3: Connected Accounts | Pending |
 | PLAID-04 | Phase 3: Connected Accounts | Pending |
 | PLAID-05 | Phase 3: Connected Accounts | Pending |

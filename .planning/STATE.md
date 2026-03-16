@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 02-03 chat agent
-last_updated: "2026-03-15T20:16:30.984Z"
-last_activity: 2026-03-15 -- Completed 02-03 AI chat agent with CFPB tool calling
+stopped_at: Completed 03-01 Plaid infrastructure
+last_updated: "2026-03-16T05:20:27Z"
+last_activity: 2026-03-16 -- Completed 03-01 Plaid infrastructure (schema, client, link/exchange)
 progress:
   total_phases: 6
   completed_phases: 2
-  total_plans: 7
-  completed_plans: 7
-  percent: 100
+  total_plans: 10
+  completed_plans: 8
+  percent: 80
 ---
 
 # Project State
@@ -21,23 +21,23 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-15)
 
 **Core value:** Every American consumer gets a 24/7 financial advocate that knows their actual financial situation and fights for them
-**Current focus:** Phase 2: Financial Checkup
+**Current focus:** Phase 3: Connected Accounts
 
 ## Current Position
 
-Phase: 2 of 6 (Financial Checkup)
-Plan: 3 of 3 in current phase (PHASE COMPLETE)
+Phase: 3 of 6 (Connected Accounts)
+Plan: 1 of 3 in current phase
 Status: Executing
-Last activity: 2026-03-15 -- Completed 02-03 AI chat agent with CFPB tool calling
+Last activity: 2026-03-16 -- Completed 03-01 Plaid infrastructure (schema, client, link/exchange)
 
-Progress: [██████████] 100%
+Progress: [████████░░] 80%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 7
+- Total plans completed: 8
 - Average duration: 5min
-- Total execution time: 0.60 hours
+- Total execution time: 0.65 hours
 
 **By Phase:**
 
@@ -45,9 +45,10 @@ Progress: [██████████] 100%
 |-------|-------|-------|----------|
 | 01-foundation | 4 | 26min | 6min |
 | 02-financial-checkup | 3 | 13min | 4min |
+| 03-connected-accounts | 1 | 3min | 3min |
 
 **Recent Trend:**
-- Last 5 plans: 01-03 (12min), 01-04 (1min), 02-01 (3min), 02-02 (5min), 02-03 (5min)
+- Last 5 plans: 01-04 (1min), 02-01 (3min), 02-02 (5min), 02-03 (5min), 03-01 (3min)
 - Trend: Stable
 
 *Updated after each plan completion*
@@ -82,6 +83,9 @@ Recent decisions affecting current work:
 - 02-03: AI SDK v6 tool parts use type: tool-${toolName} not tool-invocation -- cast to generic shape for rendering
 - 02-03: In-memory message count store for anonymous users combined with cookie-based session tracking
 - 02-03: FREE_MESSAGE_LIMIT = 5 (upper end of 3-5 range) for better UX before signup gate
+- 03-01: Drizzle relations for plaidItems->plaidAccounts->plaidTransactions enabling query API with nested includes
+- 03-01: Four indexes on plaidTransactions (accountId, date, category, merchant) for query performance
+- 03-01: Access token kept plaintext in memory for accountsGet, only encrypted when written to DB
 
 ### Pending Todos
 
@@ -96,6 +100,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-15T20:08:36Z
-Stopped at: Completed 02-03 chat agent
-Resume file: .planning/phases/02-financial-checkup/02-03-SUMMARY.md
+Last session: 2026-03-16T05:20:27Z
+Stopped at: Completed 03-01 Plaid infrastructure
+Resume file: .planning/phases/03-connected-accounts/03-01-SUMMARY.md
