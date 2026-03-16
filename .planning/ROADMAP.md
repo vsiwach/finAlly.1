@@ -79,12 +79,12 @@ Plans:
   2. User receives in-app alerts when misbehavior is detected and can view all issues in a prioritized dashboard
   3. User can look up any financial company's CFPB complaint report card showing complaint volume, resolution rates, response rates, and comparison to industry averages
   4. User's connected institutions are automatically scored with their report card data
-**Plans**: TBD
+**Plans**: 3 plans
 
 Plans:
-- [ ] 04-01: TBD
-- [ ] 04-02: TBD
-- [ ] 04-03: TBD
+- [ ] 04-01-PLAN.md -- Detection engine: DB schema, four rule detectors (fees, rates, suspicious, compliance), engine orchestrator, API
+- [ ] 04-02-PLAN.md -- Company intelligence: report card with cache-through, industry averages, institution name mapping, auto-scorer, API
+- [ ] 04-03-PLAN.md -- Intelligence UI: issues dashboard, company search + report card, institution scores, webhook wiring, visual checkpoint
 
 ### Phase 5: Advocacy
 **Goal**: Users can fight back against financial misbehavior through AI-drafted complaints and find better products ranked by consumer outcomes
