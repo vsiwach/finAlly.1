@@ -1,22 +1,38 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 
-// Mock db with query support
-const mockQuery = {
-  plaidItems: {
-    findMany: vi.fn(),
-  },
-};
+// vi.hoisted ensures the variable is available when vi.mock factory runs
+const mockFindMany = vi.hoisted(() => vi.fn());
 
 vi.mock("@/shared/db", () => ({
   db: {
-    query: mockQuery,
+    query: {
+      plaidItems: {
+        findMany: mockFindMany,
+      },
+    },
   },
 }));
 
 // Mock schema
 vi.mock("@/shared/db/schema/plaid", () => ({
-  plaidItems: { id: "plaidItems.id" },
+  plaidItems: { id: "plaidItems.id", userId: "plaidItems.userId" },
   plaidAccounts: { id: "plaidAccounts.id" },
+}));
+
+// Mock drizzle-orm eq
+vi.mock("drizzle-orm", () => ({
+  eq: vi.fn((col: any, val: any) => ({ col, val })),
+  relations: vi.fn(() => ({})),
+}));
+
+// Mock plaid-client (needed because plaid-link imports it)
+vi.mock("@/features/accounts/lib/plaid-client", () => ({
+  plaidClient: {},
+}));
+
+// Mock encryption
+vi.mock("@/shared/lib/encryption", () => ({
+  encrypt: vi.fn(),
 }));
 
 import { getAccountsGroupedByInstitution } from "@/features/accounts/lib/plaid-link";
@@ -27,7 +43,7 @@ describe("getAccountsGroupedByInstitution", () => {
   });
 
   it("returns accounts grouped by institution", async () => {
-    mockQuery.plaidItems.findMany.mockResolvedValue([
+    mockFindMany.mockResolvedValue([
       {
         id: "item-1",
         institutionName: "Chase",
@@ -80,7 +96,7 @@ describe("getAccountsGroupedByInstitution", () => {
   });
 
   it("returns empty array when no accounts connected", async () => {
-    mockQuery.plaidItems.findMany.mockResolvedValue([]);
+    mockFindMany.mockResolvedValue([]);
 
     const result = await getAccountsGroupedByInstitution("user-no-accounts");
 
