@@ -71,8 +71,8 @@ Requirements for initial release. Each maps to roadmap phases.
 - [x] **COMPLAINT-02**: AI drafts complaint narrative using detected issue details, Plaid transaction evidence, and relevant regulations
 - [x] **COMPLAINT-03**: User can review and edit the AI-drafted complaint before submission
 - [x] **COMPLAINT-04**: System provides step-by-step guidance through CFPB's complaint portal submission process
-- [ ] **COMPLAINT-05**: User can track complaint status and receive updates on company response
-- [ ] **COMPLAINT-06**: System suggests escalation paths when companies fail to respond or resolve unsatisfactorily
+- [x] **COMPLAINT-05**: User can track complaint status and receive updates on company response
+- [x] **COMPLAINT-06**: System suggests escalation paths when companies fail to respond or resolve unsatisfactorily
 
 ### Guided Workflows
 
@@ -188,8 +188,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | COMPLAINT-02 | Phase 5: Advocacy | Complete |
 | COMPLAINT-03 | Phase 5: Advocacy | Complete |
 | COMPLAINT-04 | Phase 5: Advocacy | Complete |
-| COMPLAINT-05 | Phase 5: Advocacy | Pending |
-| COMPLAINT-06 | Phase 5: Advocacy | Pending |
+| COMPLAINT-05 | Phase 5: Advocacy | Complete |
+| COMPLAINT-06 | Phase 5: Advocacy | Complete |
 | RECS-01 | Phase 5: Advocacy | Complete |
 | RECS-02 | Phase 5: Advocacy | Complete |
 | RECS-03 | Phase 5: Advocacy | Complete |

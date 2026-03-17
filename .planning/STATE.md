@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 05-01-PLAN.md
-last_updated: "2026-03-16T23:25:27.348Z"
-last_activity: 2026-03-16 -- Completed 05-01 Complaint System
+stopped_at: Completed 05-02-PLAN.md
+last_updated: "2026-03-17T00:00:28.550Z"
+last_activity: 2026-03-16 -- Completed 05-02 Status Tracking and Escalation
 progress:
   total_phases: 6
-  completed_phases: 4
+  completed_phases: 5
   total_plans: 16
-  completed_plans: 15
+  completed_plans: 16
   percent: 100
 ---
 
@@ -28,7 +28,7 @@ See: .planning/PROJECT.md (updated 2026-03-15)
 Phase: 5 of 6 (Advocacy)
 Plan: 3 of 3 in current phase
 Status: In Progress
-Last activity: 2026-03-16 -- Completed 05-01 Complaint System
+Last activity: 2026-03-16 -- Completed 05-02 Status Tracking and Escalation
 
 Progress: [██████████] 100%
 
@@ -57,6 +57,7 @@ Progress: [██████████] 100%
 | Phase 04 P03 | 5min | 3 tasks | 11 files |
 | Phase 05 P03 | 5min | 2 tasks | 12 files |
 | Phase 05-advocacy P01 | 8min | 2 tasks | 19 files |
+| Phase 05-advocacy P02 | 7min | 2 tasks | 7 files |
 
 ## Accumulated Context
 
@@ -113,6 +114,8 @@ Recent decisions affecting current work:
 - [Phase 05-advocacy]: Advocacy framing throughout: potential concern never violation, banned accusatory phrases
 - [Phase 05-advocacy]: Streaming AI narrative into textarea on mount with debounced 1s auto-save via PATCH
 - [Phase 05-advocacy]: StatusHistory as jsonb array with append-on-change for complaint audit trail
+- [Phase 05-advocacy]: EscalationCard visible only for submitted/company_responded/escalated statuses
+- [Phase 05-advocacy]: Escalation ranks 5 paths with complaint age thresholds and $500 small claims threshold
 
 ### Pending Todos
 
@@ -127,6 +130,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-16T23:25:27.344Z
-Stopped at: Completed 05-01-PLAN.md
+Last session: 2026-03-17T00:00:25.922Z
+Stopped at: Completed 05-02-PLAN.md
 Resume file: None
