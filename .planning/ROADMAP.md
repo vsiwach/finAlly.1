@@ -111,12 +111,12 @@ Plans:
   1. User can access "Disputing Charges," "Choosing a Credit Card," and "Buying a House" workflows that pull data from their Plaid accounts and CFPB datasets
   2. Each workflow provides personalized, step-by-step guidance using the user's actual financial data
   3. Each workflow shows progress and allows saving and resuming later
-**Plans**: TBD
+**Plans**: 3 plans
 
 Plans:
-- [ ] 06-01: TBD
-- [ ] 06-02: TBD
-- [ ] 06-03: TBD
+- [ ] 06-01-PLAN.md -- Workflow infrastructure: DB schema, types, wizard framework, definitions, API routes, shared component relocation
+- [ ] 06-02-PLAN.md -- Workflow content: 12 step components (dispute, credit card, mortgage), pages, navigation
+- [ ] 06-03-PLAN.md -- Integration: contextual help panel, deep links, AI suggest-workflow tool, visual checkpoint
 
 ## Progress
 
