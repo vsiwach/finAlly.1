@@ -25,9 +25,15 @@ export async function POST(req: Request) {
   const {
     messages,
     checkupResults,
+    workflowContext,
   }: {
     messages: UIMessage[];
     checkupResults?: { score: number; weakAreas: string[] };
+    workflowContext?: {
+      type: string;
+      stepName: string;
+      stepData: Record<string, unknown>;
+    };
   } = await req.json();
 
   // Message limit gating for anonymous users
@@ -60,7 +66,7 @@ export async function POST(req: Request) {
 
   const result = streamText({
     model: anthropic("claude-sonnet-4-5-20250514"),
-    system: getSystemPrompt(checkupResults),
+    system: getSystemPrompt(checkupResults, workflowContext),
     messages: await convertToModelMessages(messages),
     tools: {
       searchCfpbKnowledge: tool({
@@ -83,6 +89,34 @@ export async function POST(req: Request) {
         }),
         execute: async ({ company }) => {
           return await lookupComplaints(company);
+        },
+      }),
+      suggestWorkflow: tool({
+        description:
+          "Suggest a relevant guided workflow when the user asks about disputing charges, choosing credit cards, or buying a house. Use this when the user would benefit from structured step-by-step guidance rather than just a chat answer.",
+        inputSchema: z.object({
+          workflowType: z
+            .enum(["dispute", "credit_card", "mortgage"])
+            .describe("The type of workflow to suggest"),
+          reason: z
+            .string()
+            .describe(
+              "Brief explanation of why this workflow would help the user"
+            ),
+        }),
+        execute: async ({ workflowType, reason }) => {
+          const titles: Record<string, string> = {
+            dispute: "Dispute a Charge",
+            credit_card: "Choose a Credit Card",
+            mortgage: "Buy a House",
+          };
+          return {
+            type: "workflow_suggestion" as const,
+            workflowType,
+            title: titles[workflowType],
+            reason,
+            url: `/dashboard/workflows/new?type=${workflowType}`,
+          };
         },
       }),
     },

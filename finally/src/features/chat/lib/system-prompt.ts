@@ -10,7 +10,16 @@ interface CheckupContext {
   weakAreas: string[];
 }
 
-export function getSystemPrompt(checkup?: CheckupContext | null): string {
+interface WorkflowContext {
+  type: string;
+  stepName: string;
+  stepData: Record<string, unknown>;
+}
+
+export function getSystemPrompt(
+  checkup?: CheckupContext | null,
+  workflowContext?: WorkflowContext | null
+): string {
   const base = `You are a knowledgeable consumer finance advocate powered by CFPB (Consumer Financial Protection Bureau) data. Your role is to help consumers understand their financial rights and options.
 
 CRITICAL RULES:
@@ -29,10 +38,13 @@ BANNED PHRASES (never use these):
 TOOL USAGE:
 - Use searchCfpbKnowledge to find relevant CFPB articles and guidance for any financial question.
 - Use lookupComplaints to check company complaint records when users mention specific financial institutions.
+- Use suggestWorkflow to recommend a guided workflow when the user would benefit from structured step-by-step guidance. Available workflows: "dispute" for charge disputes, "credit_card" for credit card comparison, "mortgage" for home buying guidance.
 - Always search before answering to ensure your response is grounded in CFPB data.`;
 
+  let prompt = base;
+
   if (checkup) {
-    return `${base}
+    prompt += `
 
 USER CONTEXT:
 The user recently completed a financial well-being checkup and scored ${checkup.score} out of 100.
@@ -41,5 +53,14 @@ Personalize your responses based on this context. Reference their score and weak
 Do not repeat their score in every message, but use it to tailor the depth and focus of your answers.`;
   }
 
-  return base;
+  if (workflowContext) {
+    prompt += `
+
+WORKFLOW CONTEXT:
+The user is currently working through the ${workflowContext.type} workflow, on the step "${workflowContext.stepName}".
+Here is their current progress data for this step: ${JSON.stringify(workflowContext.stepData)}.
+Provide concise, actionable help about this specific step. Stay within consumer advocacy framing.`;
+  }
+
+  return prompt;
 }

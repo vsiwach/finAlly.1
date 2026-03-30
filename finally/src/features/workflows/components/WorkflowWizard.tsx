@@ -5,6 +5,7 @@ import { Loader2 } from "lucide-react";
 import { WorkflowStepper } from "./WorkflowStepper";
 import { StepTip } from "./StepTip";
 import { WorkflowSummary } from "./WorkflowSummary";
+import { ContextualHelp } from "./ContextualHelp";
 import type {
   StepDefinition,
   WorkflowDefinition,
@@ -227,7 +228,14 @@ export function WorkflowWizard({
         />
       )}
 
-      {/* ContextualHelp wired in Plan 03 */}
+      {/* Contextual help slide-over */}
+      <ContextualHelp
+        open={isHelpOpen}
+        onClose={() => setIsHelpOpen(false)}
+        workflowType={definition.type}
+        stepName={currentStep?.name ?? ""}
+        stepData={currentStepData}
+      />
 
       {/* Error message */}
       {saveError && (
