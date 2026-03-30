@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ComparisonTable } from "./ComparisonTable";
-import { AdvocacyDisclosure } from "./AdvocacyDisclosure";
+import { ComparisonTable } from "@/shared/components/ComparisonTable";
+import { AdvocacyDisclosure } from "@/shared/components/AdvocacyDisclosure";
 import type { ProductCategory, RankedRecommendation } from "@/features/recommendations/lib/types";
 
 const CATEGORIES: Array<{ value: ProductCategory; label: string }> = [
