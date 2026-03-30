@@ -76,9 +76,9 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Guided Workflows
 
-- [ ] **WORKFLOW-01**: User can access a "Disputing Charges" workflow that assembles Plaid evidence and guides through dispute process
-- [ ] **WORKFLOW-02**: User can access a "Choosing a Credit Card" workflow that compares cards using CFPB agreement data and complaint rates
-- [ ] **WORKFLOW-03**: User can access a "Buying a House" workflow that uses HMDA data and user's financial profile for mortgage guidance
+- [x] **WORKFLOW-01**: User can access a "Disputing Charges" workflow that assembles Plaid evidence and guides through dispute process
+- [x] **WORKFLOW-02**: User can access a "Choosing a Credit Card" workflow that compares cards using CFPB agreement data and complaint rates
+- [x] **WORKFLOW-03**: User can access a "Buying a House" workflow that uses HMDA data and user's financial profile for mortgage guidance
 - [x] **WORKFLOW-04**: Each workflow pulls relevant data from user's Plaid accounts and CFPB datasets to personalize steps
 - [x] **WORKFLOW-05**: Each workflow shows progress and allows saving/resuming
 
@@ -194,9 +194,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 | RECS-02 | Phase 5: Advocacy | Complete |
 | RECS-03 | Phase 5: Advocacy | Complete |
 | RECS-04 | Phase 5: Advocacy | Complete |
-| WORKFLOW-01 | Phase 6: Guided Workflows | Pending |
-| WORKFLOW-02 | Phase 6: Guided Workflows | Pending |
-| WORKFLOW-03 | Phase 6: Guided Workflows | Pending |
+| WORKFLOW-01 | Phase 6: Guided Workflows | Complete |
+| WORKFLOW-02 | Phase 6: Guided Workflows | Complete |
+| WORKFLOW-03 | Phase 6: Guided Workflows | Complete |
 | WORKFLOW-04 | Phase 6: Guided Workflows | Complete |
 | WORKFLOW-05 | Phase 6: Guided Workflows | Complete |
 

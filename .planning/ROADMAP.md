@@ -130,4 +130,4 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6
 | 3. Connected Accounts | 3/3 | Complete   | 2026-03-16 |
 | 4. Intelligence | 3/3 | Complete   | 2026-03-16 |
 | 5. Advocacy | 3/3 | Complete   | 2026-03-17 |
-| 6. Guided Workflows | 0/3 | Not started | - |
+| 6. Guided Workflows | 2/3 | In Progress|  |
