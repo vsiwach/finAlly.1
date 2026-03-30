@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
+import { ArrowRight, CreditCard, Home } from "lucide-react";
 import { ComparisonTable } from "@/shared/components/ComparisonTable";
 import { AdvocacyDisclosure } from "@/shared/components/AdvocacyDisclosure";
 import type { ProductCategory, RankedRecommendation } from "@/features/recommendations/lib/types";
@@ -70,6 +72,38 @@ export function RecommendationsPage() {
           </button>
         ))}
       </div>
+
+      {/* Workflow deep links */}
+      {category === "credit_cards" && (
+        <Link
+          href="/dashboard/workflows/new?type=credit_card"
+          className="flex items-center gap-3 rounded-lg border border-primary/20 bg-primary/5 px-4 py-3 transition-colors hover:bg-primary/10"
+        >
+          <CreditCard className="h-5 w-5 text-primary" />
+          <div className="flex-1">
+            <p className="text-sm font-medium">Not sure which card is right?</p>
+            <p className="text-xs text-muted-foreground">
+              Try our guided workflow for personalized card recommendations
+            </p>
+          </div>
+          <ArrowRight className="h-4 w-4 text-primary" />
+        </Link>
+      )}
+      {category === "mortgages" && (
+        <Link
+          href="/dashboard/workflows/new?type=mortgage"
+          className="flex items-center gap-3 rounded-lg border border-primary/20 bg-primary/5 px-4 py-3 transition-colors hover:bg-primary/10"
+        >
+          <Home className="h-5 w-5 text-primary" />
+          <div className="flex-1">
+            <p className="text-sm font-medium">Thinking about buying a house?</p>
+            <p className="text-xs text-muted-foreground">
+              Start the mortgage readiness workflow for a personalized action plan
+            </p>
+          </div>
+          <ArrowRight className="h-4 w-4 text-primary" />
+        </Link>
+      )}
 
       {/* Content */}
       {loading ? (

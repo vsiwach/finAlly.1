@@ -23,6 +23,7 @@ const navLinks = [
   { href: "/dashboard", label: "Dashboard" },
   { href: "/dashboard/complaints", label: "Complaints" },
   { href: "/dashboard/recommendations", label: "Recommendations" },
+  { href: "/dashboard/workflows", label: "Workflows" },
 ];
 
 export function AppShell({ children, user, showSignIn = false }: AppShellProps) {
